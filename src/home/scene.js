@@ -19,10 +19,10 @@ export function createScene(canvas, { still = false } = {}) {
   scene.add(sun, new THREE.HemisphereLight(0x9beef7, 0x033445, 0.9));
 
   /* ---------- materials ---------- */
-  const paint = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: .34, clearcoat: 1, clearcoatRoughness: .08 });
+  const paint = c => new THREE.MeshStandardMaterial({ color: c, roughness: .2, envMapIntensity: 1.15 });
   const M = { or: paint(0x00a9ba), wh: paint(0xf4f1ee), bk: paint(0x021c27),
     trim: new THREE.MeshStandardMaterial({ color: 0x0c1a21, roughness: .62 }), rub: new THREE.MeshStandardMaterial({ color: 0x141211, roughness: .88 }),
-    glass: new THREE.MeshPhysicalMaterial({ color: 0x0c1418, roughness: .04, clearcoat: 1, envMapIntensity: 2 }),
+    glass: new THREE.MeshStandardMaterial({ color: 0x0c1418, roughness: .04, metalness: .35, envMapIntensity: 2.4 }),
     met: new THREE.MeshStandardMaterial({ color: 0xc9c9cb, roughness: .26, metalness: .95 }),
     lamp: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff0cf, emissiveIntensity: .9, roughness: .15 }), amb: new THREE.MeshStandardMaterial({ color: 0x9df3fa, emissive: 0x01c6d7, emissiveIntensity: .7, roughness: .3 }), red: new THREE.MeshStandardMaterial({ color: 0xc41208, roughness: .25 }),
     box: new THREE.MeshStandardMaterial({ color: 0xc08a55, roughness: .85 }), tape: new THREE.MeshStandardMaterial({ color: 0xe0b988, roughness: .5 }),
@@ -50,7 +50,7 @@ export function createScene(canvas, { still = false } = {}) {
   /* ---------- livery drawn from the real logo ---------- */
   const logo = new Image(), pin = new Image(); const panels = [];
   const panel = (g, w, h, x, y, z, draw, px = 512) => { const c = document.createElement('canvas'); c.width = px; c.height = Math.round(px * h / w); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
-    const mt = new THREE.MeshPhysicalMaterial({ map: tx, color: 0xdedede, transparent: true, roughness: .38, clearcoat: .8, clearcoatRoughness: .12 }); const f = () => { const k = c.getContext('2d'); k.clearRect(0, 0, c.width, c.height); draw(k, c.width, c.height); tx.needsUpdate = true }; panels.push(f); f();
+    const mt = new THREE.MeshStandardMaterial({ map: tx, color: 0xdedede, transparent: true, roughness: .3 }); const f = () => { const k = c.getContext('2d'); k.clearRect(0, 0, c.width, c.height); draw(k, c.width, c.height); tx.needsUpdate = true }; panels.push(f); f();
     both(z, q => { const m = add(g, new THREE.PlaneGeometry(w, h), mt, x, y, q); m.castShadow = false; if (q < 0) m.rotation.y = Math.PI }) };
   const putLogo = (k, W, H, s, cy = .5) => { if (!logo.naturalWidth) return; const w = W * s, h = w * logo.naturalHeight / logo.naturalWidth; k.drawImage(logo, (W - w) / 2, H * cy - h / 2, w, h) };
   // the C-pin above the wordmark, as on the uniforms and trucks in the photos
@@ -133,7 +133,12 @@ export function createScene(canvas, { still = false } = {}) {
     bed(b, -2.5, -.04, .8, W + .04, .42); both(W / 2, z => { rb(b, M.red, .02, .13, .14, -2.53, .72, z * .85, .01); limb(b, M.trim, [-.06, 1.2, z * .93], [-.06, 1.9, z * .93], .025) }); limb(b, M.trim, [-.06, 1.9, -W / 2 * .93], [-.06, 1.9, W / 2 * .93], .025); rb(b, M.trim, .03, .3, .3, -1.88, .42, .72, .006);
     return { g, b, len: 4.9, h: 2, load: loads(b, -2.4, .83, [[.6, .55, .66], [.6, .7, .66], [.55, .8, .7], [.55, .52, .66], [.5, .6, .62], [.5, .74, .66], [.42, .5, .6], [.42, .62, .6]], W, 2.3) } }
 
-  const fleet = [rider(), three(), ace(), pickup()]; fleet.forEach(v => { v.g.visible = false; scene.add(v.g); v.x = 0; v.drop = v.load.map(() => 0) });
+  const fleet = [rider(), three(), ace(), pickup()]; // Fuse each vehicle's many small parts into one mesh per material: same look, far fewer draws.
+  const fuse = root => { root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), by = new Map(), gone = [];
+    const walk = o => { for (const c of o.children) { if (c.isMesh && !c.material.map && !c.children.length) { by.has(c.material) || by.set(c.material, []); const g = c.geometry.index ? c.geometry.toNonIndexed() : c.geometry.clone(); for (const n of Object.keys(g.attributes)) if (n !== 'position' && n !== 'normal') g.deleteAttribute(n); g.clearGroups(); g.applyMatrix4(inv.clone().multiply(c.matrixWorld)); by.get(c.material).push(g); gone.push(c) } else if (!c.userData.keep) walk(c) } };
+    walk(root); gone.forEach(m => { m.removeFromParent(); m.geometry.dispose() }); by.forEach((list, mat) => { const m = new THREE.Mesh(mergeGeometries(list), mat); m.castShadow = m.receiveShadow = true; root.add(m); list.forEach(g => g.dispose()) }) };
+  fleet.slice(1).forEach(v => { v.load.forEach(c => { c.userData.keep = true; fuse(c) }); fuse(v.b); v.g.userData.wheels.forEach(([w]) => fuse(w)) });
+  fleet.forEach(v => { v.g.visible = false; scene.add(v.g); v.x = 0; v.drop = v.load.map(() => 0) });
   for (const [im, src] of [[logo, '/images/home/wordmark.svg'], [pin, '/images/home/pin.svg']]) { im.onload = () => { panels.forEach(f => f()); dirty = true }; im.src = src }
 
   /* ---------- Jaipur, one merged clay model per tone ----------
@@ -206,7 +211,7 @@ export function createScene(canvas, { still = false } = {}) {
     cam.setViewOffset(W, H, 0, -H * (cam.aspect > 1 ? .262 : .25), W, H) }
   let last = performance.now(), vis = true, raf = 0; const seen = new IntersectionObserver(e => { vis = e[0].isIntersecting }); seen.observe(canvas);
   const busy = () => moves.length || Math.abs(sinkV) > .002 || (fleet[cur] && fleet[cur].drop.some(k => k > 0 && k < 1));
-  const tick = t => { const raw = (t - last) / 1000, dt = Math.min(.05, Math.max(0, raw)); last = t; if (vis && playing && raw > 0 && raw < .5) { slow += raw > .03 ? 1 : -.5; slow = Math.max(0, slow); if (slow > 45 && lite < 3) { lite++; slow = 0; if (lite === 1) { sun.castShadow = false } else { quality -= .2; size() } } } if (vis && (playing || busy() || dirty)) { dirty = false; step(dt || .016); renderer.render(scene, cam) } raf = requestAnimationFrame(tick) };
+  const tick = t => { const raw = (t - last) / 1000, dt = Math.min(.05, Math.max(0, raw)); last = t; if (vis && playing && raw > 0 && raw < .5) { slow += raw > .023 ? 1 : -.5; slow = Math.max(0, slow); if (slow > 45 && lite < 3) { lite++; slow = 0; if (lite === 1) { sun.castShadow = false } else { quality -= .2; size() } } } if (vis && (playing || busy() || dirty)) { dirty = false; step(dt || .016); renderer.render(scene, cam) } raf = requestAnimationFrame(tick) };
   raf = requestAnimationFrame(tick);
   return {
     setLoad,
