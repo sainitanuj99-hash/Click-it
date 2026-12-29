@@ -22,7 +22,7 @@ export const Footer: React.FC<{ setActiveTab: (tab: string) => void }> = ({ setA
   <footer className="ck-foot">
     <div className="big">
       <img src="/images/home/wordmark.svg" alt="Clickit" />
-      <p className="hi" lang="hi-Latn">Samman Apka, Zimmedari Humari</p>
+      <p className="hi" lang="hi-Latn">Samaan Apka, Zimmedari Humari</p>
     </div>
     <div className="ft">
       <p>

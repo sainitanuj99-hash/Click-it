@@ -62,7 +62,7 @@ export default function AboutUs({ onNavigate, initialLang }: AboutUsProps) {
       ],
       visionTitle: "Our Vision",
       visionDesc: "To build India's most trusted, technologically advanced on-demand logistics ecosystem — empowering shippers with speed and reliability while enabling commercial fleet drivers to earn higher, dignified, and timely livelihoods with full respect.",
-      motto: "Samman Apka, Zimmedari Humari",
+      motto: "Samaan Apka, Zimmedari Humari",
     },
     hi: {
       badge: "ऑन-डिमांड लॉजिस्टिक्स नेटवर्क",

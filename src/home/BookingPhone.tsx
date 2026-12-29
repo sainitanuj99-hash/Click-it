@@ -87,7 +87,7 @@ export default function BookingPhone() {
                   </div>
                   <div className="pane">
                     <Bar title="Live Tracking" />
-                    <div className="map big"><CityMap live /><span className="eta">In transit, <b id="eta">6 min</b></span></div>
+                    <div className="map livemap"><CityMap live /><span className="eta">In transit, <b id="eta">6 min</b></span></div>
                     <div className="card drv">
                       <img src="/images/home/v-three-wheeler.webp" alt="" loading="lazy" />
                       <div><b>Ravi Kumar</b><span>3 Wheeler</span></div>
