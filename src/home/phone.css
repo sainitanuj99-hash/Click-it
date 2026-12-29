@@ -1,4 +1,4 @@
-/* Booking section: a solid 3D handset. Scrolling plays one example trip (startPhone.ts). */
+/* Booking section: a solid 3D handset. Each scroll plays one step of an example trip (startPhone.ts). */
 .home {
   #how { background: #fff; overflow-x: clip; }
   .how { display: grid; grid-template: "h demo" auto "s demo" 1fr / minmax(0, 1fr) minmax(0, 1.12fr); gap: 34px clamp(32px, 6vw, 96px); }
@@ -42,7 +42,7 @@
   /* Screens push in from the right, like the app. */
   .pane { position: absolute; inset: 0; padding: 52px 14px 26px; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(#03202c, #02141c); transform: translateX(100%); visibility: hidden; will-change: transform; }
   .pane.on { z-index: 2; transform: none; visibility: visible; }
-  .pane.was { z-index: 1; transform: translateX(-28%); visibility: visible; }
+  .scrub .pane { visibility: visible; z-index: auto; }
   .bar { display: flex; align-items: center; gap: 10px; font-size: 16px; }
   .bar i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #ffffff14; }
   .card { border-radius: 14px; background: #ffffff0f; border: 1px solid #ffffff1c; padding: 11px 12px; }
@@ -116,7 +116,7 @@
   }
 
   /* Pinned while the steps play. */
-  .scrub { height: calc(100svh + 280vh); padding-block: 0; }
+  .scrub { height: calc(100svh + 180vh); padding-block: 0; }
   .scrub .how { position: sticky; top: 0; height: 100svh; min-height: 560px; padding-top: 88px; align-content: center; grid-template-rows: auto auto; row-gap: clamp(8px, 2.4vh, 30px); }
   .scrub .how h2 { align-self: end; margin-top: 0; font-size: clamp(28px, min(3.9vw, 6vh), 48px); }
   .scrub .steps { gap: clamp(0px, .8vh, 8px); } .scrub .steps li { padding-block: clamp(8px, 1.5vh, 14px); }
