@@ -1,4 +1,5 @@
 import { APP_STORE_URL, PLAY_STORE_URL } from '../data/mockData';
+import { startPhone } from './startPhone';
 
 type View = { setLoad(vehicle: number, fill: number): void; play(on: boolean): void; dispose(): void };
 
@@ -109,40 +110,8 @@ export function startHome(root: HTMLElement): () => void {
     pause.textContent = playing ? 'Pause motion' : 'Play motion';
   }, { signal });
 
-  /* ---------- booking steps drive the phone ---------- */
-  const steps = $('#steps');
-  const items = [...steps.children] as HTMLElement[];
-  const panes = [...root.querySelectorAll('.pane')];
-  const phone = $('#hold');
-  const dot = $<SVGGElement>('#dot');
-  let step = -1;
-  const showStep = (i: number) => {
-    if (i === step) return;
-    step = i;
-    panes.forEach((p, k) => p.classList.toggle('on', k === i));
-    phone.style.setProperty('--r', i ? '0' : '.62');
-    dot.style.setProperty('offset-distance', `${[0, 0, 62, 100][i]}%`);
-  };
-  const onScroll = () => {
-    const mid = innerHeight * 0.55;
-    const centres = items.map((el) => { const b = el.getBoundingClientRect(); return b.top + b.height / 2; });
-    const last = centres.length - 1;
-    const progress = Math.max(0, Math.min(1, (mid - centres[0]) / (centres[last] - centres[0])));
-    steps.style.setProperty('--s', String(progress));
-    items.forEach((el, i) => el.classList.toggle('on', i === 0 || centres[i] <= mid + 20));
-    if (innerWidth > 860) showStep(Math.round(progress * last));
-  };
-  addEventListener('scroll', onScroll, { passive: true, signal });
-  addEventListener('resize', onScroll, { signal });
-  showStep(0);
-  onScroll();
-  // On small screens the phone sits above the list, so it steps by itself while in view.
-  let phoneSeen = false;
-  const watcher = new IntersectionObserver((e) => { phoneSeen = e[0].isIntersecting; });
-  watcher.observe(phone);
-  const stepper = still ? 0 : window.setInterval(() => {
-    if (innerWidth <= 860 && phoneSeen && playing) showStep((step + 1) % 4);
-  }, 2600);
+  /* ---------- booking demo ---------- */
+  const stopPhone = startPhone(root, still, () => playing);
 
   /* ---------- photo panels ---------- */
   const panels = [...$('#pan').children];
@@ -176,8 +145,7 @@ export function startHome(root: HTMLElement): () => void {
     off.abort();
     cancelAnimationFrame(frame);
     clearTimeout(idle);
-    clearInterval(stepper);
-    watcher.disconnect();
+    stopPhone();
     view?.dispose();
     canvas.remove();
     $('#hero').classList.remove('still');

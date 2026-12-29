@@ -2,9 +2,11 @@ import React, { useEffect, useRef } from 'react';
 import { ChevronRight, CircleCheck, FileText, QrCode, ShieldCheck, Smartphone, Sparkles, Truck, X, Zap } from 'lucide-react';
 import { APP_STORE_URL, PLAY_STORE_URL } from '../data/mockData';
 import { FAQSection } from '../components/FAQSection';
+import BookingPhone from './BookingPhone';
 import { AppleLogo, PlayLogo } from './StoreLogos';
 import { startHome } from './startHome';
 import './home.css';
+import './phone.css';
 
 const EXT = { target: '_blank', rel: 'noopener noreferrer' };
 
@@ -102,79 +104,7 @@ export const Home: React.FC<HomeProps> = ({ onPartner, onQuote, onNavigate }) =>
         <button id="pause" type="button">Pause motion</button>
       </section>
 
-      <section id="how" className="band">
-        <div className="in">
-          <h2>From your door to theirs.</h2>
-          <div className="how">
-            <ol className="steps" id="steps">
-              <li className="on">
-                <h3>Set pickup and drop</h3>
-                <p>Pin both ends on the map. Add up to 10 stops when one trip has to cover several shops.</p>
-              </li>
-              <li>
-                <h3>Pick a vehicle, see the fare</h3>
-                <p>The full fare shows before you book. It depends on the vehicle and the distance.</p>
-              </li>
-              <li>
-                <h3>Follow the driver live</h3>
-                <p>A driver usually reaches you in 10 to 15 minutes. You and the receiver both get the tracking link.</p>
-              </li>
-              <li>
-                <h3>Hand over with an OTP</h3>
-                <p>The driver needs the receiver’s 4-digit code before the goods change hands.</p>
-              </li>
-            </ol>
-            <div>
-              <div className="hold" id="hold" aria-hidden="true">
-                <div className="ph">
-                  <div className="scr">
-                    <svg viewBox="0 0 256 546" preserveAspectRatio="xMidYMin slice">
-                      <rect width="256" height="546" fill="#e3f8fa" />
-                      <g stroke="#fff" fill="none">
-                        <path strokeWidth="13" d="M-10 95 270 60M-10 215 270 235M70-10 62 330M196-10 205 330M-10 320 270 300" />
-                        <path strokeWidth="6" d="M130-10 135 330M-10 150 270 150M20 0 25 330M240 0 235 330" />
-                      </g>
-                      <path d="M84 105h36v32H84zM146 170h42v45h-42z" fill="#a9e6ec" />
-                      <path id="route" pathLength="1" d="M70 215 C70 150 150 190 160 130 S210 90 196 52" fill="none" stroke="#01c6d7" strokeWidth="6" strokeLinecap="round" />
-                      <circle cx="70" cy="215" r="9" fill="#022938" stroke="#fff" strokeWidth="4" />
-                      <g transform="translate(173 11) scale(.46)">
-                        <circle cx="50" cy="40" r="11" fill="#fff" />
-                        <path fill="#01C6D7" d="M 82.88 25.36 A 36 36 0 1 0 21.2 61.6 L 50 100 L 78.8 61.6 A 36 36 0 0 0 81.79 56.9 L 66.77 48.92 A 19 19 0 1 1 67.35 32.27 Z" />
-                      </g>
-                      <g id="dot"><circle r="13" fill="#022938" /><circle r="5" fill="#01c6d7" /></g>
-                    </svg>
-                    <div className="pane on">
-                      <strong>Where to?</strong>
-                      <div className="row">MI Road</div>
-                      <div className="row pk">Malviya Nagar</div>
-                      <div className="go">Choose vehicle</div>
-                    </div>
-                    <div className="pane">
-                      <strong>Choose vehicle</strong>
-                      <div className="row"><span>2-wheeler</span><span>20 kg</span></div>
-                      <div className="row"><span>3-wheeler</span><span>500 kg</span></div>
-                      <div className="row pk"><span>Tata Ace</span><span>750 kg</span></div>
-                      <div className="row"><span>8ft pickup</span><span>1,500 kg</span></div>
-                      <div className="go">Book Tata Ace</div>
-                    </div>
-                    <div className="pane">
-                      <strong>On the way</strong>
-                      <div className="row pk">Heading to Malviya Nagar</div>
-                      <div className="go">Share tracking link</div>
-                    </div>
-                    <div className="pane">
-                      <strong>Delivery code</strong>
-                      <div className="otp"><i>4</i><i>8</i><i>2</i><i>1</i></div>
-                      <div className="go">Delivered</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <p className="note">Example trip. Screens are simplified from the app.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <BookingPhone />
 
       <section id="who" className="band">
         <div className="in">
