@@ -126,3 +126,7 @@
 .home :is(#how, #who, #drive, #mobile-app-download), #faq { scroll-margin-top: 0; }
 @media (max-width: 860px) { .home :is(#how, #who, #drive, #mobile-app-download) { scroll-margin-top: 30px; } }
 .home dialog { margin: auto; }
+
+/* Shown only when the device cannot draw the 3D street. */
+.home .hero.still { background: #022938 url(/images/home/street-wide.webp) 50% 100% / cover; }
+@media (max-aspect-ratio: 1/1) { .home .hero.still { background-image: url(/images/home/street-tall.webp); } }

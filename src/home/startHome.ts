@@ -163,7 +163,12 @@ export function startHome(root: HTMLElement): () => void {
       view.play(playing);
       requestAnimationFrame(() => requestAnimationFrame(() => canvas.classList.add('ok')));
     })
-    .catch((err) => { console.warn('3D view unavailable', err); pause.hidden = true; });
+    .catch((err) => {
+      // No 3D graphics on this device: show a still of the same street instead.
+      console.warn('3D view unavailable', err);
+      pause.hidden = true;
+      $('#hero').classList.add('still');
+    });
 
   return () => {
     gone = true;
@@ -174,5 +179,6 @@ export function startHome(root: HTMLElement): () => void {
     watcher.disconnect();
     view?.dispose();
     canvas.remove();
+    $('#hero').classList.remove('still');
   };
 }
