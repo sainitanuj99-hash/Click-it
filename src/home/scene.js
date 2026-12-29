@@ -15,7 +15,7 @@ export function createScene(canvas, { still = false } = {}) {
   const cam = new THREE.PerspectiveCamera(22, 1, 1, 160);
 
   const sun = new THREE.DirectionalLight(0xeafcff, 2.9); sun.position.set(7, 12, 9); sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 12, bottom: -10, near: 1, far: 45 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.025; sun.shadow.radius = 5;
+  sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -4, near: 5, far: 30 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.025; sun.shadow.radius = 5;
   scene.add(sun, new THREE.HemisphereLight(0x9beef7, 0x033445, 0.9));
 
   /* ---------- materials ---------- */
@@ -136,16 +136,19 @@ export function createScene(canvas, { still = false } = {}) {
   const fleet = [rider(), three(), ace(), pickup()]; fleet.forEach(v => { v.g.visible = false; scene.add(v.g); v.x = 0; v.drop = v.load.map(() => 0) });
   for (const [im, src] of [[logo, '/images/home/wordmark.svg'], [pin, '/images/home/pin.svg']]) { im.onload = () => { panels.forEach(f => f()); dirty = true }; im.src = src }
 
-  /* ---------- Jaipur, one merged clay model per tone ---------- */
+  /* ---------- Jaipur, one merged clay model per tone ----------
+     The background is matte, so it uses plain diffuse shading. Reflections and live
+     shadows are kept for the vehicles: together that halves the cost on laptop graphics. */
+  const lift = (hex, k) => new THREE.Color(hex).multiplyScalar(k), matte = (hex, k = 1.2) => new THREE.MeshLambertMaterial({ color: lift(hex, k) });
   const P = 72, bag = { a: [], b: [], c: [], d: [], e: [], f: [] };
   const mat4 = new THREE.Matrix4(); const put = (k, geo, x, y, z, ry = 0) => { geo = geo.index ? geo.toNonIndexed() : geo; geo.applyMatrix4(mat4.makeRotationY(ry).setPosition(x, y, z)); for (const n of Object.keys(geo.attributes)) if (n !== 'position' && n !== 'normal') geo.deleteAttribute(n); bag[k].push(geo) };
   const B = (k, w, h, d, x, y, z) => put(k, new THREE.BoxGeometry(w, h, d), x, y + h / 2, z);
-  const domeG = r => new THREE.LatheGeometry([[1.0, 0], [1.12, .1], [1.14, .3], [1.02, .58], [.74, .86], [.4, 1.06], [.15, 1.2], [.07, 1.34], [.12, 1.42], [.05, 1.5], [.02, 1.78], [0, 1.8]].map(p => new THREE.Vector2(p[0] * r, p[1] * r)), 20);
+  const domeG = r => new THREE.LatheGeometry([[1.0, 0], [1.12, .1], [1.14, .3], [1.02, .58], [.74, .86], [.4, 1.06], [.15, 1.2], [.07, 1.34], [.12, 1.42], [.05, 1.5], [.02, 1.78], [0, 1.8]].map(p => new THREE.Vector2(p[0] * r, p[1] * r)), 12);
   const chh = (k, x, y, z, r) => { put(k, new THREE.CylinderGeometry(r * 1.2, r * 1.2, r * .16, 8), x, y + r * .08, z); for (let i = 0; i < 8; i++) { const a = (i + .5) / 8 * Math.PI * 2; put(k, new THREE.CylinderGeometry(r * .07, r * .09, r * 1.25, 8), x + Math.cos(a) * r, y + r * .78, z + Math.sin(a) * r) } put(k, new THREE.CylinderGeometry(r * 1.02, r * 1.42, r * .16, 24), x, y + r * 1.46, z); put(k, domeG(r * .92), x, y + r * 1.54, z) };
   const ogee = (s, w, h) => { s.moveTo(-w / 2, 0); s.lineTo(-w / 2, h * .58); s.bezierCurveTo(-w / 2, h * .82, -w * .2, h * .84, 0, h); s.bezierCurveTo(w * .2, h * .84, w / 2, h * .82, w / 2, h * .58); s.lineTo(w / 2, 0); s.closePath(); return s };
-  const niche = (k, w, h, x, y, z) => { if (w > .9 || h > 1.2) k = 'f'; put(k, new THREE.ExtrudeGeometry(ogee(new THREE.Shape(), w, h), { depth: .03, bevelEnabled: false, curveSegments: 8 }), x, y, z) };
-  const frame = (k, w, h, x, y, z) => { const s = ogee(new THREE.Shape(), w * 1.36, h * 1.16); s.holes.push(ogee(new THREE.Path(), w, h)); put(k, new THREE.ExtrudeGeometry(s, { depth: .1, bevelEnabled: false, curveSegments: 8 }), x, y, z) };
-  const merl = (k, x0, x1, y, z) => { const s = ogee(new THREE.Shape(), .34, .46), n = Math.floor((x1 - x0) / .46); for (let i = 0; i < n; i++) put(k, new THREE.ExtrudeGeometry(s, { depth: .16, bevelEnabled: false, curveSegments: 4 }), x0 + (i + .5) * (x1 - x0) / n, y, z - .08) };
+  const niche = (k, w, h, x, y, z) => { if (w > .9 || h > 1.2) k = 'f'; put(k, new THREE.ExtrudeGeometry(ogee(new THREE.Shape(), w, h), { depth: .03, bevelEnabled: false, curveSegments: 5 }), x, y, z) };
+  const frame = (k, w, h, x, y, z) => { const s = ogee(new THREE.Shape(), w * 1.36, h * 1.16); s.holes.push(ogee(new THREE.Path(), w, h)); put(k, new THREE.ExtrudeGeometry(s, { depth: .1, bevelEnabled: false, curveSegments: 5 }), x, y, z) };
+  const merl = (k, x0, x1, y, z) => { const s = ogee(new THREE.Shape(), .34, .46), n = Math.floor((x1 - x0) / .46); for (let i = 0; i < n; i++) put(k, new THREE.ExtrudeGeometry(s, { depth: .16, bevelEnabled: false, curveSegments: 2 }), x0 + (i + .5) * (x1 - x0) / n, y, z - .08) };
   const cornice = (k, w, d, x, y, z) => { B(k, w + .3, .12, d + .3, x, y, z); B(k, w + .14, .1, d + .14, x, y - .1, z) };
   // Hawa Mahal: stepped tiers of projecting half-octagon windows, each with its own little roof
   const hawa = (x, z) => { [[13, 0], [13, 1.55], [10.4, 3.1], [7.8, 4.65], [5.2, 6.2]].forEach(([w, y], t) => { B('a', w, 1.55, 2.4 - t * .25, x, y, z - .2); B('b', w + .16, .09, 2.6 - t * .25, x, y + 1.46, z - .2); const n = Math.round(w / 1.3), f = z - .2 + (2.4 - t * .25) / 2; for (let i = 0; i < n; i++) { const px = x + (i + .5 - n / 2) * 1.3; if (!t) { frame('b', .62, 1.15, px, 0, f); niche('c', .62, 1.15, px, 0, f); continue }
@@ -160,19 +163,19 @@ export function createScene(canvas, { still = false } = {}) {
   const fort = (x, y, w, h) => { B('e', w, h + 5, 3, x, y - 5, -39); merl('e', x - w / 2, x + w / 2, y + h, -37.5); for (let i = 0; i <= w / 4; i++) put('e', new THREE.CylinderGeometry(.8, 1, h + 6, 14), x - w / 2 + i * 4, y + h / 2 - 2.6, -37.6); chh('e', x - w / 4, y + h, -38.5, 1); chh('e', x + w / 4, y + h, -38.5, 1) }; fort(-14, 7, 16, 2.4); fort(-10, 9.4, 7, 2); fort(18, 8.8, 20, 2.6); fort(22, 11.4, 8, 2);
   // kerb, lamps, trees
   const city = new THREE.Group(), tones = { a: 0x0a5468, b: 0x12788d, c: 0x8df3fb, d: 0x0c6c80, e: 0x107c90, f: 0x033040 };
-  const clay = Object.entries(tones).map(([k, c]) => { const m = new THREE.Mesh(mergeGeometries(bag[k]), new THREE.MeshStandardMaterial({ color: c, roughness: .92, envMapIntensity: .5, emissive: k === 'c' ? 0x46dbe6 : 0x000000, emissiveIntensity: .75 })); if (k === 'd' || k === 'e') m.scale.y = .62; return m });
-  const street = new THREE.Group(); const inst = (geo, mat, list) => { const m = new THREE.InstancedMesh(geo, mat, list.length), t = new THREE.Matrix4(); list.forEach((p, i) => m.setMatrixAt(i, t.makeTranslation(...p))); m.castShadow = m.receiveShadow = true; street.add(m) };
-  const kerbW = new THREE.MeshStandardMaterial({ color: 0xe9f7f9, roughness: .8 }), n = P / 1.2; inst(new RoundedBoxGeometry(1.19, .2, .26, 2, .03), kerbW, Array.from({ length: n / 2 }, (_, i) => [i * 2.4 - P / 2, .1, -3.2])); inst(new RoundedBoxGeometry(1.19, .2, .26, 2, .03), M.trim, Array.from({ length: n / 2 }, (_, i) => [i * 2.4 + 1.2 - P / 2, .1, -3.2]));
+  const clay = Object.entries(tones).map(([k, c]) => { const m = new THREE.Mesh(mergeGeometries(bag[k]), new THREE.MeshLambertMaterial({ color: lift(c, 1.55), emissive: k === 'c' ? 0x46dbe6 : 0x000000, emissiveIntensity: .75 })); if (k === 'd' || k === 'e') m.scale.y = .62; return m });
+  const street = new THREE.Group(); const inst = (geo, mat, list) => { const m = new THREE.InstancedMesh(geo, mat, list.length), t = new THREE.Matrix4(); list.forEach((p, i) => m.setMatrixAt(i, t.makeTranslation(...p))); street.add(m) };
+  const kerbW = matte(0xe9f7f9, 1.35), dark = matte(0x0c1a21, 1.3), n = P / 1.2; inst(new RoundedBoxGeometry(1.19, .2, .26, 2, .03), kerbW, Array.from({ length: n / 2 }, (_, i) => [i * 2.4 - P / 2, .1, -3.2])); inst(new RoundedBoxGeometry(1.19, .2, .26, 2, .03), dark, Array.from({ length: n / 2 }, (_, i) => [i * 2.4 + 1.2 - P / 2, .1, -3.2]));
   inst(new THREE.BoxGeometry(2.2, .012, .13), kerbW, Array.from({ length: P / 4.5 }, (_, i) => [i * 4.5 - P / 2, .006, 2.05]));
-  const posts = Array.from({ length: 6 }, (_, i) => i * 12 - P / 2 + 3); inst(new THREE.CylinderGeometry(.032, .055, 2.5, 14), M.trim, posts.map(x => [x, 1.25, -4])); inst(new THREE.CylinderGeometry(.1, .13, .22, 16), M.trim, posts.map(x => [x, .3, -4])); const arm = new THREE.TorusGeometry(.26, .024, 10, 24, Math.PI); inst(arm, M.trim, posts.map(x => [x + .26, 2.5, -4])); inst(domeG(.11), M.trim, posts.map(x => [x + .52, 2.42, -4])); inst(new THREE.SphereGeometry(.085, 20, 14), M.lamp, posts.map(x => [x + .52, 2.4, -4]));
-  const leaf = new THREE.MeshStandardMaterial({ color: 0x0a7f92, roughness: .95 }), trees = posts.map((x, i) => x + 6 + (i % 2)); inst(new THREE.CylinderGeometry(.045, .08, 1.1, 10), M.trim, trees.map(x => [x, .55, -6.5])); [[0, 1.4, 0, .46], [.33, 1.25, .1, .33], [-.33, 1.28, -.1, .34], [.05, 1.72, 0, .3]].forEach(([a, y, z, r]) => inst(new THREE.IcosahedronGeometry(r, 3), leaf, trees.map(x => [x + a, y, -6.5 + z])));
+  const posts = Array.from({ length: 6 }, (_, i) => i * 12 - P / 2 + 3); inst(new THREE.CylinderGeometry(.032, .055, 2.5, 14), dark, posts.map(x => [x, 1.25, -4])); inst(new THREE.CylinderGeometry(.1, .13, .22, 16), dark, posts.map(x => [x, .3, -4])); const arm = new THREE.TorusGeometry(.26, .024, 10, 24, Math.PI); inst(arm, dark, posts.map(x => [x + .26, 2.5, -4])); inst(domeG(.11), dark, posts.map(x => [x + .52, 2.42, -4])); inst(new THREE.SphereGeometry(.085, 20, 14), M.lamp, posts.map(x => [x + .52, 2.4, -4]));
+  const leaf = matte(0x0a7f92, 1.7), trees = posts.map((x, i) => x + 6 + (i % 2)); inst(new THREE.CylinderGeometry(.045, .08, 1.1, 10), dark, trees.map(x => [x, .55, -6.5])); [[0, 1.4, 0, .46], [.33, 1.25, .1, .33], [-.33, 1.28, -.1, .34], [.05, 1.72, 0, .3]].forEach(([a, y, z, r]) => inst(new THREE.IcosahedronGeometry(r, 2), leaf, trees.map(x => [x + a, y, -6.5 + z])));
   const gc = document.createElement('canvas'); gc.width = gc.height = 128; { const k = gc.getContext('2d'), r = k.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.12, 'rgba(214,250,255,.75)'); r.addColorStop(.4, 'rgba(90,226,238,.2)'); r.addColorStop(1, 'rgba(1,198,215,0)'); k.fillStyle = r; k.fillRect(0, 0, 128, 128) }
   const glowT = new THREE.CanvasTexture(gc), glow = op => new THREE.SpriteMaterial({ map: glowT, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: op, fog: false, toneMapped: false });
   const halo = glow(.85); posts.forEach(x => { const m = new THREE.Sprite(halo); m.position.set(x + .52, 2.38, -3.95); m.scale.setScalar(1.7); street.add(m) });
   const beam = new THREE.Sprite(glow(.7)); beam.material.depthTest = false; beam.renderOrder = 6; beam.scale.setScalar(.95); beam.position.set((473 - 328) * 2.06 / 949, (949 - 377) * 2.06 / 949, .02); fleet[0].b.add(beam);
   city.add(...clay); const CS = .4, CP = P * CS; const lay = (src, period, z, ids) => ids.map(i => { const c = i ? src.clone() : src; Object.assign(c.userData, { o: i * period, p: period }); c.position.z = z; scene.add(c); return c }); city.scale.setScalar(CS); const tiles = [...lay(street, P, 0, [-1, 0, 1]), ...lay(city, CP, -15, [-3, -2, -1, 0, 1, 2])];
-  const road = new THREE.Mesh(new THREE.PlaneGeometry(260, 40), new THREE.MeshStandardMaterial({ color: 0x12242d, roughness: .74 })); road.rotation.x = -Math.PI / 2; road.position.set(0, 0, 16.9); road.receiveShadow = true;
-  const land = new THREE.Mesh(new THREE.PlaneGeometry(260, 90), new THREE.MeshStandardMaterial({ color: 0x0b6175, roughness: .95 })); land.rotation.x = -Math.PI / 2; land.position.set(0, .1, -48.2); land.receiveShadow = true; scene.add(road, land);
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(260, 40), matte(0x12242d, 2.1)); road.rotation.x = -Math.PI / 2; road.position.set(0, 0, 16.9); road.receiveShadow = true;
+  const land = new THREE.Mesh(new THREE.PlaneGeometry(260, 90), matte(0x0b6175, 1.5)); land.rotation.x = -Math.PI / 2; land.position.set(0, .1, -48.2); scene.add(road, land);
 
   /* ---------- state ---------- */
   let azBase = .44, cur = -1, prev = -1, speed = 8, base = 8, off = 0, sink = 0, sinkV = 0, load = 0, dirty = true, playing = !still, mx = 0, my = 0, ax = 0, ay = 0, D = 15, W = 1, H = 1, T = 0; const moves = [];
@@ -190,6 +193,7 @@ export function createScene(canvas, { still = false } = {}) {
     for (let i = moves.length - 1; i >= 0; i--) { const m = moves[i]; m.t += dt; const k = Math.min(1, Math.max(0, m.t / m.d)); m.v.x = m.a + (m.b - m.a) * m.e(k); if (k >= 1) { if (m.hide) m.v.g.visible = false; moves.splice(i, 1) } }
     speed += ((moves.length ? base * 1.5 : base) - speed) * Math.min(1, dt * 3); const go = playing ? speed * dt : 0; off = (off + go) % (P * 2); tiles.forEach(c => { c.position.x = c.userData.o - off % c.userData.p });
     const v = fleet[cur]; if (!v) return;
+    sun.position.x = 7 + v.x; sun.target.position.x = v.x; sun.target.updateMatrixWorld();
     fleet.forEach(f => { if (!f.g.visible) return; const dx = f.x - (f.px ?? f.x); f.px = f.x; f.g.position.x = f.x + (f.sway || 0); f.g.userData.wheels.forEach(([w, r]) => { w.rotation.z -= (go + dx) / r });
       const acc = dt ? dx / dt : 0; f.pitch = (f.pitch || 0) + (THREE.MathUtils.clamp(acc * .0016, -.022, .022) - (f.pitch || 0)) * Math.min(1, dt * 5); if (!f.animate) f.b.rotation.z = f.pitch + (playing ? Math.sin(T * 9.1) * .0012 : 0) });
     // springs settle under the load; cartons fall in one after another
@@ -202,7 +206,7 @@ export function createScene(canvas, { still = false } = {}) {
     cam.setViewOffset(W, H, 0, -H * (cam.aspect > 1 ? .262 : .25), W, H) }
   let last = performance.now(), vis = true, raf = 0; const seen = new IntersectionObserver(e => { vis = e[0].isIntersecting }); seen.observe(canvas);
   const busy = () => moves.length || Math.abs(sinkV) > .002 || (fleet[cur] && fleet[cur].drop.some(k => k > 0 && k < 1));
-  const tick = t => { const raw = (t - last) / 1000, dt = Math.min(.05, Math.max(0, raw)); last = t; if (vis && playing && raw > 0 && raw < .5) { slow += raw > .03 ? 1 : -.5; slow = Math.max(0, slow); if (slow > 45 && lite < 3) { lite++; slow = 0; if (lite === 1) { sun.shadow.mapSize.set(1024, 1024); sun.shadow.map?.dispose(); sun.shadow.map = null } else { quality -= .2; size() } } } if (vis && (playing || busy() || dirty)) { dirty = false; step(dt || .016); renderer.render(scene, cam) } raf = requestAnimationFrame(tick) };
+  const tick = t => { const raw = (t - last) / 1000, dt = Math.min(.05, Math.max(0, raw)); last = t; if (vis && playing && raw > 0 && raw < .5) { slow += raw > .03 ? 1 : -.5; slow = Math.max(0, slow); if (slow > 45 && lite < 3) { lite++; slow = 0; if (lite === 1) { sun.castShadow = false } else { quality -= .2; size() } } } if (vis && (playing || busy() || dirty)) { dirty = false; step(dt || .016); renderer.render(scene, cam) } raf = requestAnimationFrame(tick) };
   raf = requestAnimationFrame(tick);
   return {
     setLoad,

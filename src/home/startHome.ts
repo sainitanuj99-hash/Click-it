@@ -49,7 +49,8 @@ export function startHome(root: HTMLElement): () => void {
   let shown = -1;
   const update = (vehicle = vehicleAt(+slider.value)) => {
     const pos = +slider.value;
-    const kg = kgAt(pos);
+    // While the slider glides back to the first vehicle, never show a weight it cannot carry.
+    const kg = kgAt(Math.max(vehicle * 25, Math.min(vehicle * 25 + 25, pos)));
     const v = VEHICLES[vehicle];
     kgOut.textContent = `${kg.toLocaleString('en-IN')} kg`;
     slider.style.setProperty('--p', `${pos}%`);
