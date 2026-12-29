@@ -130,3 +130,7 @@
 /* Shown only when the device cannot draw the 3D street. */
 .home .hero.still { background: #022938 url(/images/home/street-wide.webp) 50% 100% / cover; }
 @media (max-aspect-ratio: 1/1) { .home .hero.still { background-image: url(/images/home/street-tall.webp); } }
+
+/* Narrow windows: keep the facts bar clear of the vehicle's front wheel. */
+@media (max-width: 1180px) { .home .tr li:last-child { display: none; } }
+@media (max-width: 1000px) { .home .tr { display: none; } }
