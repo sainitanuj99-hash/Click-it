@@ -241,15 +241,15 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0C0E] text-zinc-100 font-sans pb-24 selection:bg-orange-500/30 selection:text-orange-200">
+    <div className="min-h-screen bg-[#01151D] text-zinc-100 font-sans pb-24 selection:bg-orange-500/30 selection:text-orange-200">
       {/* Top Breadcrumb Header */}
       <div className="border-b border-zinc-800/80 bg-zinc-950/80 sticky top-0 z-30 backdrop-blur-md py-4 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <button
             onClick={() => onNavigate ? onNavigate('/') : window.history.back()}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-[#FF5D00] transition-colors py-1 px-2 -ml-2 rounded-lg hover:bg-zinc-900"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-[#01C6D7] transition-colors py-1 px-2 -ml-2 rounded-lg hover:bg-zinc-900"
           >
-            <ArrowLeft className="w-4 h-4 text-[#FF5D00]" /> Back to Main App
+            <ArrowLeft className="w-4 h-4 text-[#01C6D7]" /> Back to Main App
           </button>
           <div className="inline-flex items-center gap-2 text-xs text-orange-400 font-semibold bg-orange-500/10 px-3.5 py-1.5 rounded-full border border-orange-500/20 shadow-sm">
             <Headphones className="w-3.5 h-3.5 text-orange-400" /> 24/7 Priority Logistics Helpdesk
@@ -261,7 +261,7 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
         {/* Hero Header */}
         <header className="text-center max-w-3xl mx-auto space-y-4 pt-2">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-300">
-            <HelpCircle className="w-4 h-4 text-[#FF5D00]" />
+            <HelpCircle className="w-4 h-4 text-[#01C6D7]" />
             Official ClickIt Help Center &amp; FAQs
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
@@ -303,7 +303,7 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border ${
                   isSelected
-                    ? "bg-[#FF5D00] text-white border-[#FF5D00] shadow-md shadow-orange-500/20"
+                    ? "bg-[#01C6D7] text-[#022938] border-[#01C6D7] shadow-md shadow-orange-500/20"
                     : "bg-zinc-900/80 text-zinc-400 border-zinc-800 hover:text-white hover:border-zinc-700"
                 }`}
               >
@@ -318,9 +318,9 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
         <section className="space-y-4">
           <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <FileText className="w-5 h-5 text-[#FF5D00]" />
+              <FileText className="w-5 h-5 text-[#01C6D7]" />
               Frequently Answered Questions
-              <span className="text-xs text-zinc-500 font-normal ml-2">({filteredFaqs.length} {filteredFaqs.length === 1 ? 'result' : 'results'})</span>
+              <span className="text-xs text-zinc-400 font-normal ml-2">({filteredFaqs.length} {filteredFaqs.length === 1 ? 'result' : 'results'})</span>
             </h2>
             <button
               onClick={() => {
@@ -337,7 +337,7 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
           </div>
 
           {filteredFaqs.length === 0 ? (
-            <div className="bg-[#12141C] border border-zinc-800/80 rounded-2xl p-10 text-center space-y-3">
+            <div className="bg-[#022938] border border-zinc-800/80 rounded-2xl p-10 text-center space-y-3">
               <HelpCircle className="w-10 h-10 text-zinc-600 mx-auto" />
               <h3 className="text-base font-bold text-white">No matching answers found</h3>
               <p className="text-xs text-zinc-400 max-w-md mx-auto">
@@ -361,7 +361,7 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
                   <div
                     key={faq.id}
                     id={`faq-${faq.id}`}
-                    className={`bg-[#12141C] border rounded-2xl transition-all duration-200 overflow-hidden ${
+                    className={`bg-[#022938] border rounded-2xl transition-all duration-200 overflow-hidden ${
                       isOpen
                         ? "border-orange-500/60 shadow-lg shadow-orange-500/5 ring-1 ring-orange-500/20"
                         : "border-zinc-800 hover:border-zinc-700"
@@ -379,7 +379,7 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
                               {faq.tag}
                             </span>
                           )}
-                          <span className="text-[11px] text-zinc-500 capitalize">
+                          <span className="text-[11px] text-zinc-400 capitalize">
                             {faq.category.replace("-", " ")}
                           </span>
                         </div>
@@ -388,7 +388,7 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
                         </h3>
                       </div>
                       <div className={`p-1.5 rounded-full mt-1 shrink-0 transition-transform duration-200 ${
-                        isOpen ? "bg-orange-500 text-white rotate-180" : "bg-zinc-800/80 text-zinc-400"
+                        isOpen ? "bg-orange-500 text-[#022938] rotate-180" : "bg-zinc-800/80 text-zinc-400"
                       }`}>
                         <ChevronDown className="w-4 h-4" />
                       </div>
@@ -403,7 +403,7 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
                           <ul className="space-y-2 pl-2 pt-1">
                             {faq.bulletPoints.map((bullet, idx) => (
                               <li key={idx} className="flex items-start gap-2.5 text-zinc-300">
-                                <span className="text-[#FF5D00] font-bold mt-1 text-xs shrink-0">•</span>
+                                <span className="text-[#01C6D7] font-bold mt-1 text-xs shrink-0">•</span>
                                 <span className="leading-relaxed">{bullet}</span>
                               </li>
                             ))}
@@ -419,11 +419,11 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
         </section>
 
         {/* Still Need Help? Direct Support Channels */}
-        <section className="bg-gradient-to-br from-[#12141C] to-zinc-950 border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+        <section className="bg-gradient-to-br from-[#022938] to-zinc-950 border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-5">
             <div>
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                <Headphones className="w-5 h-5 text-[#FF5D00]" /> Still have questions? Contact Support
+                <Headphones className="w-5 h-5 text-[#01C6D7]" /> Still have questions? Contact Support
               </h2>
               <p className="text-xs text-zinc-400 mt-1">
                 Our logistics coordinators and support specialists are active 24 hours a day, 7 days a week.
@@ -443,7 +443,7 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
               </div>
               <div className="text-xs text-zinc-400 font-medium">Email Support</div>
               <div className="text-sm font-bold text-white break-all">support@justclickit.in</div>
-              <p className="text-[11px] text-zinc-500">Average response time: &lt; 15 mins</p>
+              <p className="text-[11px] text-zinc-400">Average response time: &lt; 15 mins</p>
             </div>
 
             {/* Phone Helpline */}
@@ -453,7 +453,7 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
               </div>
               <div className="text-xs text-zinc-400 font-medium">Phone Helpline</div>
               <a href="tel:+919145091460" className="block text-sm font-bold text-white hover:text-orange-400">+91 91450 91460</a>
-              <p className="text-[11px] text-zinc-500">Available 24x7 for active trips</p>
+              <p className="text-[11px] text-zinc-400">Available 24x7 for active trips</p>
             </div>
 
             {/* In-App Live Chat */}
@@ -463,7 +463,7 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
               </div>
               <div className="text-xs text-zinc-400 font-medium">In-App Live Chat</div>
               <div className="text-sm font-bold text-white">Instant Bot &amp; Agent</div>
-              <p className="text-[11px] text-zinc-500">Accessible from active trip view</p>
+              <p className="text-[11px] text-zinc-400">Accessible from active trip view</p>
             </div>
 
             {/* Grievance & Escalations */}
@@ -473,7 +473,7 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
               </div>
               <div className="text-xs text-zinc-400 font-medium">Grievance Officer</div>
               <div className="text-sm font-bold text-white break-all">grievance@justclickit.in</div>
-              <p className="text-[11px] text-zinc-500">Statutory IT escalation cell</p>
+              <p className="text-[11px] text-zinc-400">Statutory IT escalation cell</p>
             </div>
           </div>
 
@@ -486,7 +486,7 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
               <div>
                 <div className="text-xs text-zinc-400 font-semibold uppercase tracking-wider">Clickit Jaipur Headquarters & Dispatch Center (Google Business Profile)</div>
                 <div className="text-sm font-bold text-white mt-0.5">B 18, Shiv Marg, opp. DHARMANS SANSTHAN, Banipark, Kanti Nagar, Bani Park, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302016</div>
-                <p className="text-xs text-zinc-500 mt-1">Walk-ins welcome for Driver Onboarding & Enterprise Partner Account Management (Mon–Sat, 9:00 AM – 7:00 PM)</p>
+                <p className="text-xs text-zinc-400 mt-1">Walk-ins welcome for Driver Onboarding & Enterprise Partner Account Management (Mon–Sat, 9:00 AM – 7:00 PM)</p>
               </div>
             </div>
             <a 
@@ -496,7 +496,7 @@ export default function HelpSupport({ onNavigate }: HelpSupportProps) {
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-white transition-all shadow-sm shrink-0"
             >
               <span>View on Google Maps</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#FF5D00]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#01C6D7]" />
             </a>
           </div>
         </section>

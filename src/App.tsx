@@ -5,11 +5,10 @@
 
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
-import { HeroBooking } from './components/HeroBooking';
-import { MobileAppBanner } from './components/MobileAppBanner';
-import { WhyChooseClickit } from './components/WhyChooseClickit';
-import { FAQSection } from './components/FAQSection';
 import { Footer } from './components/Footer';
+import { Home } from './home/Home';
+import { appLinkForDevice } from './home/startHome';
+import './home/site.css';
 import { usePageSeo } from './hooks/usePageSeo';
 
 // Lazy-loaded secondary pages & modals for optimal initial page-load performance
@@ -77,9 +76,12 @@ const getTabFromLocation = (): string => {
   return getTabFromHomeHint(hash || queryPage);
 };
 
+// The homepage and the 404 page are light; the text pages are dark up to the menu.
+const LIGHT_TABS = new Set(['home', 'not-found']);
+
 const NotFound: React.FC<{ onHome: () => void }> = ({ onHome }) => (
   <section className="max-w-xl mx-auto px-6 py-24 sm:py-32 text-center space-y-5">
-    <p className="text-sm font-bold tracking-widest uppercase text-[#C2410C]">Error 404</p>
+    <p className="text-sm font-bold tracking-widest uppercase text-[#017D8A]">Error 404</p>
     <h1 className="text-3xl sm:text-4xl font-black text-zinc-900">This page doesn't exist</h1>
     <p className="text-zinc-600">
       The link may be old or mistyped. You can book a delivery or learn about Clickit from the homepage.
@@ -87,7 +89,7 @@ const NotFound: React.FC<{ onHome: () => void }> = ({ onHome }) => (
     <a
       href="/"
       onClick={(e) => { e.preventDefault(); onHome(); }}
-      className="inline-block bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-bold px-6 py-3 rounded-xl"
+      className="inline-block bg-[#017D8A] hover:bg-[#046372] text-white text-sm font-bold px-6 py-3 rounded-xl"
     >
       Go to homepage
     </a>
@@ -151,88 +153,37 @@ export default function App() {
     };
   }, []);
 
-  const handleDownloadAppRedirect = () => {
-    if (activeTab !== 'home') {
-      setActiveTab('home');
-    }
-    setTimeout(() => {
-      const appSection = document.getElementById('mobile-app-download');
-      if (appSection) {
-        appSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 50);
+  // Scroll to a homepage section, opening the homepage first when needed.
+  const goToSection = (id: string) => {
+    if (activeTab !== 'home') setActiveTab('home');
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), activeTab === 'home' ? 0 : 80);
   };
-
-  const handleHowItWorksScroll = () => {
-    const howItWorksEl = document.getElementById('how-it-works');
-    if (howItWorksEl) {
-      howItWorksEl.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const openPartner = () => setIsPartnerModalOpen(true);
+  const openQuote = () => { setAiAdvisorCargo(null); setIsQuoteModalOpen(true); };
 
   // Standalone public route at /app (without navbar, sidebar, or footer)
   if (activeTab === 'app') {
     return (
-      <Suspense fallback={<div className="min-h-screen bg-zinc-50 dark:bg-[#07080C] flex items-center justify-center text-zinc-400">Loading…</div>}>
+      <Suspense fallback={<div className="min-h-screen bg-zinc-50 dark:bg-[#01151D] flex items-center justify-center text-zinc-400">Loading…</div>}>
         <AppDownload />
       </Suspense>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#07080C] text-zinc-900 flex flex-col font-sans selection:bg-[#FF5D00] selection:text-white w-full relative">
-      
-      {/* 
-        SCHBANG FIXED NAVBAR:
-        Permanently anchored at top-0 with z-50 across entire viewport scroll,
-        remaining visible both during normal scrolling and when the footer shutter lifts.
-      */}
+    <div className="min-h-screen bg-[#01151D] text-zinc-900 font-sans selection:bg-[#01C6D7] selection:text-[#022938] w-full relative">
       <Navbar
-        activeTab={activeTab === 'home' ? 'estimate' : activeTab}
-        setActiveTab={(tab) => setActiveTab(tab === 'estimate' ? 'home' : tab)}
-        openQuoteModal={() => { setAiAdvisorCargo(null); setIsQuoteModalOpen(true); }}
-        openPartnerModal={() => setIsPartnerModalOpen(true)}
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        goToSection={goToSection}
+        openPartnerModal={openPartner}
       />
 
-      {/* 
-        SCHBANG SHUTTER FOREGROUND CONTAINER:
-        Houses all page content. Features curved bottom corners and high-depth elevation drop shadow.
-        As the user reaches the bottom of the page, this shutter lifts upwards,
-        smoothly revealing the sticky dark footer underneath while the Navbar remains fixed on top.
-      */}
-      <div 
-        className="relative z-10 bg-[#F8F9FD] text-zinc-900 rounded-b-[40px] sm:rounded-b-[50px] lg:rounded-b-[60px] shadow-[0_25px_60px_rgba(0,0,0,0.7)] min-h-screen flex flex-col overflow-hidden pt-20"
-        style={{ transform: 'translate3d(0, 0, 0)', willChange: 'transform' }}
-      >
-        
-        {/* Main View Area */}
-        <main className="flex-1">
+      {/* The page itself: a curtain that lifts like a shutter to uncover the footer (see site.css). */}
+      <div className={`ck-page min-h-screen flex flex-col ${LIGHT_TABS.has(activeTab) ? '' : 'dark'}`}>
+        <main className={activeTab === 'home' ? 'flex-1' : 'flex-1 pt-24'}>
           {activeTab === 'home' && (
-            <>
-              <HeroBooking
-                onDownloadAppClick={handleDownloadAppRedirect}
-                openPartnerModal={() => setIsPartnerModalOpen(true)}
-                onHowItWorksClick={handleHowItWorksScroll}
-              />
-              
-              {/* Built for Everyone (Why Clickit) */}
-              <WhyChooseClickit 
-                onOpenPartnerModal={() => setIsPartnerModalOpen(true)}
-                onBookClick={handleDownloadAppRedirect}
-              />
-              
-              {/* Frequently Asked Questions */}
-              <FAQSection
-                onNavigate={navigateByPath}
-                onOpenQuoteModal={() => { setAiAdvisorCargo(null); setIsQuoteModalOpen(true); }}
-                onOpenPartnerModal={() => setIsPartnerModalOpen(true)}
-              />
-
-              {/* Mobile App Download */}
-              <div id="mobile-app-download">
-                <MobileAppBanner onOpenPartnerModal={() => setIsPartnerModalOpen(true)} />
-              </div>
-            </>
+            <Home onPartner={openPartner} onQuote={openQuote} onNavigate={navigateByPath} />
           )}
 
           <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center text-zinc-400">Loading...</div>}>
@@ -266,49 +217,19 @@ export default function App() {
           </Suspense>
         </main>
 
-        {/* 
-          SCHBANG SHUTTER CURTAIN LIP (REMAINS VISIBLE BY ~24% AT TOP OF SCREEN)
-          Solid white curved bar meeting the black footer with seamless rounded corners
-        */}
-        <div className="w-full bg-white border-t border-zinc-200/80 px-6 sm:px-12 lg:px-16 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-b-[40px] sm:rounded-b-[50px] lg:rounded-b-[60px]">
-          <div className="flex items-center gap-3">
-            <div className="w-2.5 h-2.5 rounded-full bg-[#FF5D00] animate-pulse" />
-            <span className="text-xs font-black tracking-wider uppercase text-zinc-900">
-              Clickit Express Fleet
-            </span>
-            <span className="hidden md:inline text-zinc-300">•</span>
-            <span className="hidden md:inline text-xs font-medium text-zinc-500">
-              India's On-Demand Logistics Network • 10–15 Min Express Pickup
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2 sm:gap-3">
-            <button
-              onClick={handleDownloadAppRedirect}
-              className="bg-[#FF5D00] hover:bg-[#E05200] text-white text-xs font-bold px-4 py-2 rounded-lg shadow-sm transition-all active:scale-95 cursor-pointer"
-            >
-              Get App
-            </button>
-            <button
-              onClick={() => setIsPartnerModalOpen(true)}
-              className="bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold px-4 py-2 rounded-lg border border-zinc-200 transition-all cursor-pointer"
-            >
-              Attach Fleet
-            </button>
+        {/* The shutter's bottom edge. */}
+        <div className="ck-lip">
+          <div className="in">
+            <p><b>Clickit Express Fleet</b>10–15 min express pickup in Jaipur</p>
+            <div className="bs">
+              <a className="ck-btn" href={appLinkForDevice()} target="_blank" rel="noopener noreferrer">Get App</a>
+              <button className="ck-btn w" type="button" onClick={openPartner}>Attach Fleet</button>
+            </div>
           </div>
         </div>
-
       </div>
 
-      {/* 
-        STICKY FOOTER REVEAL (SCHBANG SHUTTER EFFECT):
-        Positioned sticky at bottom-0 with z-0, smoothly revealed as the shutter above rises.
-      */}
-      <Footer
-        setActiveTab={setActiveTab}
-        openQuoteModal={() => { setAiAdvisorCargo(null); setIsQuoteModalOpen(true); }}
-        openPartnerModal={() => setIsPartnerModalOpen(true)}
-      />
+      <Footer setActiveTab={setActiveTab} />
 
       {/* Lazy Modals */}
       <Suspense fallback={null}>

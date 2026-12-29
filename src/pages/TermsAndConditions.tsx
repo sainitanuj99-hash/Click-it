@@ -241,15 +241,15 @@ export default function TermsAndConditions({ onNavigate, initialLang }: TermsAnd
   const t = content[lang];
 
   return (
-    <div className="min-h-screen bg-[#0B0C0E] text-zinc-100 font-sans pb-24 selection:bg-orange-500/30 selection:text-orange-200">
+    <div className="min-h-screen bg-[#01151D] text-zinc-100 font-sans pb-24 selection:bg-orange-500/30 selection:text-orange-200">
       {/* Top Header Bar */}
       <div className="border-b border-zinc-800/80 bg-zinc-950/70 backdrop-blur-md sticky top-0 z-30 py-3.5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={() => onNavigate ? onNavigate('/') : window.history.back()}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-[#FF5D00] transition-colors py-1.5 px-2.5 -ml-2 rounded-lg hover:bg-zinc-900"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-[#01C6D7] transition-colors py-1.5 px-2.5 -ml-2 rounded-lg hover:bg-zinc-900"
           >
-            <ArrowLeft className="w-4 h-4 text-[#FF5D00]" />
+            <ArrowLeft className="w-4 h-4 text-[#01C6D7]" />
             {lang === 'hi' ? 'मुख्य पृष्ठ पर लौटें' : 'Back to Main App'}
           </button>
 
@@ -261,7 +261,7 @@ export default function TermsAndConditions({ onNavigate, initialLang }: TermsAnd
                 onClick={() => handleLangChange('en')}
                 className={`px-3 py-1 text-xs font-bold rounded-full transition-all flex items-center gap-1.5 ${
                   lang === 'en'
-                    ? 'bg-[#FF5D00] text-white shadow-md shadow-orange-500/20'
+                    ? 'bg-[#01C6D7] text-[#022938] shadow-md shadow-orange-500/20'
                     : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
@@ -272,7 +272,7 @@ export default function TermsAndConditions({ onNavigate, initialLang }: TermsAnd
                 onClick={() => handleLangChange('hi')}
                 className={`px-3 py-1 text-xs font-bold rounded-full transition-all flex items-center gap-1.5 ${
                   lang === 'hi'
-                    ? 'bg-[#FF5D00] text-white shadow-md shadow-orange-500/20'
+                    ? 'bg-[#01C6D7] text-[#022938] shadow-md shadow-orange-500/20'
                     : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
@@ -290,7 +290,7 @@ export default function TermsAndConditions({ onNavigate, initialLang }: TermsAnd
         <header className="mb-8 border-b border-zinc-800 pb-6 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-xs font-semibold text-orange-400">
-              <Scale className="w-3.5 h-3.5 text-[#FF5D00]" />
+              <Scale className="w-3.5 h-3.5 text-[#01C6D7]" />
               {t.badge}
             </div>
             <div className="text-xs text-zinc-400 font-medium">
@@ -307,7 +307,7 @@ export default function TermsAndConditions({ onNavigate, initialLang }: TermsAnd
         </header>
 
         {/* Intro Box */}
-        <div className="bg-[#12141C] border border-zinc-800/90 rounded-2xl p-6 mb-8 shadow-lg text-zinc-300 leading-relaxed text-sm sm:text-base">
+        <div className="bg-[#022938] border border-zinc-800/90 rounded-2xl p-6 mb-8 shadow-lg text-zinc-300 leading-relaxed text-sm sm:text-base">
           {t.intro}
         </div>
 
@@ -316,7 +316,7 @@ export default function TermsAndConditions({ onNavigate, initialLang }: TermsAnd
           {t.sections.map((section, idx) => (
             <section
               key={idx}
-              className="bg-[#12141C] border border-zinc-800/80 hover:border-zinc-700/80 transition-all rounded-2xl p-6 sm:p-7 shadow-sm space-y-4"
+              className="bg-[#022938] border border-zinc-800/80 hover:border-zinc-700/80 transition-all rounded-2xl p-6 sm:p-7 shadow-sm space-y-4"
             >
               <h2 className="text-lg sm:text-xl font-bold text-white flex items-start gap-3">
                 <span className="w-7 h-7 rounded-lg bg-orange-500/10 text-orange-400 font-extrabold text-sm flex items-center justify-center border border-orange-500/20 shrink-0 mt-0.5">
@@ -333,7 +333,7 @@ export default function TermsAndConditions({ onNavigate, initialLang }: TermsAnd
                 <div className="pt-2 space-y-2.5">
                   {section.points.map((pt, pIdx) => (
                     <div key={pIdx} className="flex items-start gap-3 text-xs sm:text-sm text-zinc-300 bg-zinc-900/60 p-3 rounded-xl border border-zinc-800/50">
-                      <CheckCircle2 className="w-4 h-4 text-[#FF5D00] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#01C6D7] shrink-0 mt-0.5" />
                       <span className="leading-relaxed">{pt}</span>
                     </div>
                   ))}
@@ -377,9 +377,9 @@ export default function TermsAndConditions({ onNavigate, initialLang }: TermsAnd
         <div className="mt-12 pt-8 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             onClick={() => onNavigate ? onNavigate('/privacy-policy') : null}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-300 hover:text-[#FF5D00] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-300 hover:text-[#01C6D7] transition-colors"
           >
-            <Shield className="w-4 h-4 text-[#FF5D00]" />
+            <Shield className="w-4 h-4 text-[#01C6D7]" />
             {lang === 'hi' ? 'गोपनीयता नीति (Privacy Policy) देखें' : 'View Privacy Policy'}
           </button>
           <div className="text-xs text-zinc-400 font-medium">
@@ -387,7 +387,7 @@ export default function TermsAndConditions({ onNavigate, initialLang }: TermsAnd
           </div>
         </div>
 
-        <div className="mt-4 text-center text-xs text-zinc-500">
+        <div className="mt-4 text-center text-xs text-zinc-400">
           © 2026 Promovers Logistics Solutions Private Limited (Clickit). All rights reserved.
         </div>
       </div>

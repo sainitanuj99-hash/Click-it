@@ -1,0 +1,77 @@
+/* Site-wide look shared by every page: brand tokens, buttons, menu, shutter lip and footer. */
+:focus-visible { outline: 3px solid #01c6d7; outline-offset: 2px; }
+/* The page is a curtain with a rounded lip; the footer waits underneath and is uncovered as it lifts.
+   overflow: clip, not hidden, so sticky elements inside the page keep working. */
+.ck-page { position: relative; z-index: 1; background: #fff; border-radius: 0 0 60px 60px; overflow: hidden; overflow: clip; box-shadow: 0 25px 60px #000000b3; }
+.ck-page.dark { background: #01151d; }
+@media (max-width: 860px) { .ck-page { border-radius: 0 0 40px 40px; } }
+@media (prefers-reduced-motion: reduce) { .ck-btn, .ck-btn::before, .ck-store { animation: none !important; transition: none !important; } }
+:root { --or: #01c6d7; --ink: #022938; --pink: #d3f5f8; --ease: cubic-bezier(.2, .8, .2, 1); --f: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif; }
+.ck-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:12px;background:var(--or);color:var(--ink);font:900 14px/20px var(--f);text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:0 20px 25px -5px #01c6d74d,0 8px 10px -6px #01c6d74d;transition:transform .2s,box-shadow .2s,background .2s}
+.ck-btn:hover{transform:translateY(-2px);background:#2bd9e8}
+.ck-btn:active{transform:scale(.95)}
+.ck-btn small{font-weight:600;font-size:11px;line-height:1;padding:5px 8px;border-radius:4px;background:#02293826}
+.ck-btn hr{width:1px;height:16px;border:0;margin:0;background:#02293866}
+.ck-btn.s::before{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,#fff6,transparent);animation:shim 2.5s infinite}
+.ck-btn.w{background:#fff;color:var(--ink);font-weight:700;padding:0 18px;border:1px solid #d5e3e7;box-shadow:0 1px 3px #0000001a}
+.ck-btn.w:hover{background:#eefbfc;border-color:var(--or)}
+.ck-btn.k{background:var(--ink);color:#fff;box-shadow:0 20px 25px -5px #02293840}
+.ck-btn.k:hover{background:#06435a}
+.i{flex:none}
+.ck-btn.w .i{color:#019aa8}
+.ck-store{display:inline-flex;align-items:center;gap:12px;padding:11px 20px;border-radius:16px;background:#000;color:#fff;border:1px solid #ffffff40;text-decoration:none;box-shadow:0 20px 25px -5px #0006;transition:transform .2s,background .2s}
+.ck-store:hover{transform:translateY(-2px);background:#1a1f22}
+.ck-store svg{flex:none}
+.ck-store span{display:block;font-size:17px;font-weight:900;line-height:1.2;letter-spacing:-.025em}
+.ck-store span small{display:block;font-size:10px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:#d4d4d8;line-height:1.2}
+@media(max-width:520px) { .ck-store{padding-inline:16px} }
+@keyframes shim{to{transform:translateX(100%)}}
+.ck-nav {
+  &{position:fixed;z-index:50;top:14px;left:0;right:0}
+  & .in{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+  & .in>div{display:flex;align-items:center;gap:28px;background:var(--ink);color:#fff;border-radius:16px;box-shadow:0 0 0 1px #01c6d740,0 12px 30px -14px #01151d;padding:9px 9px 9px 20px}
+  & .logo{margin-right:auto;flex:none}
+  & .logo img{display:block;height:30px;width:auto}
+  & .wide{display:flex;align-items:center;gap:26px}
+  & button{border:0;background:none;color:inherit;cursor:pointer;font:inherit}
+  & a, & .l{text-decoration:none;font-size:14px;font-weight:600;color:#fff}
+  & a.ck-btn{color:var(--ink)}
+  & .l{padding:10px 0;opacity:.85}
+  & .l:hover{opacity:1;color:#5fe6f1}
+  & .l[aria-current]{opacity:1;color:var(--or)}
+  & .menu{display:none;place-items:center;width:44px;height:44px;border-radius:10px}
+  & .drop{margin-top:8px;padding:10px 20px;border-radius:16px;background:var(--ink);box-shadow:0 0 0 1px #01c6d740,0 24px 40px -14px #01151d;display:grid}
+  & .drop .l{display:block;text-align:left;padding:13px 0;font-size:16px;border-top:1px solid #ffffff1f}
+  & .drop .l:first-child{border:0}
+  & .ck-btn{min-height:44px;font-size:14px;font-weight:900;padding-inline:16px;gap:8px;box-shadow:0 4px 6px -1px #01c6d740}
+  @media(max-width:900px) { & .wide{display:none} & .menu{display:grid} & .in>div{gap:8px} }
+  @media(max-width:360px) { & .ck-btn .i{display:none} }
+}
+.ck-lip {
+  & .in{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+  & .bs{display:flex;gap:14px}
+  & p{margin:0}
+  &{background:#fff;padding-bottom:4px}
+  & .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-block:16px}
+  & p{font-size:14px;color:#46636e}
+  & b{color:var(--ink);font-weight:900;margin-right:12px;text-transform:uppercase}
+  & b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--or);margin-right:10px}
+  & .ck-btn{min-height:44px;box-shadow:none}
+}
+.ck-foot {
+  font: 400 14px/1.6 var(--f); p { margin: 0; }
+  &{position:sticky;bottom:0;z-index:0;min-height:80vh;min-height:80svh;display:flex;flex-direction:column;background:linear-gradient(#01151d,#022938);color:#fff;padding:40px max(3vw,18px) 20px}
+  .big{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 0 28px}
+  .big img{width:min(60vw,92svh);height:auto}
+  .hi{margin-top:26px;font-size:14px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;text-align:center;color:#a9c6cf}
+  .ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 28px;padding-block:12px;border-top:1px solid #ffffff2e;font-size:14px;color:#c3dae1}
+  .ft>*{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}
+  .ft p{display:block;line-height:1.5}
+  .ft b{color:#fff}
+  .ft .i{color:var(--or)}
+  .ft a{display:inline-flex;align-items:center;gap:7px;min-height:40px;text-decoration:none;font-weight:600;color:#fff}
+  .ft a:hover{color:#5fe6f1}
+  .ft .ch{padding:0 14px;border-radius:10px;background:#ffffff14;border:1px solid #ffffff29}
+  @media(max-width:860px) { .big img{width:78vw} }
+  @media(max-width:860px) { .hi{font-size:12px;letter-spacing:.14em} }
+}

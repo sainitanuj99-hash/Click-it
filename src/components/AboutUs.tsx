@@ -30,11 +30,11 @@ export const AboutUs: React.FC<AboutUsProps> = ({
   openQuoteModal
 }) => {
   return (
-    <div className="min-h-screen bg-[#0B0C0E] text-zinc-100 font-sans pb-20">
+    <div className="min-h-screen bg-[#01151D] text-zinc-100 font-sans pb-20">
       
       {/* 1. Hero Banner */}
-      <section className="relative overflow-hidden pt-16 pb-20 border-b border-zinc-800/80 bg-gradient-to-b from-zinc-950 via-[#0E1017] to-[#0B0C0E]">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#FF5D00]/10 rounded-full blur-3xl pointer-events-none"></div>
+      <section className="relative overflow-hidden pt-16 pb-20 border-b border-zinc-800/80 bg-gradient-to-b from-zinc-950 via-[#011E2A] to-[#01151D]">
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#01C6D7]/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute bottom-0 left-10 w-80 h-80 bg-orange-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
@@ -44,7 +44,7 @@ export const AboutUs: React.FC<AboutUsProps> = ({
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight max-w-4xl mx-auto">
-            Moving <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF5D00] via-orange-400 to-amber-300">Jaipur & India</span> Forward, One Click at a Time.
+            Moving <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#01C6D7] via-orange-400 to-amber-300">Jaipur & India</span> Forward, One Click at a Time.
           </h1>
 
           <p className="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto font-normal leading-relaxed">
@@ -54,7 +54,7 @@ export const AboutUs: React.FC<AboutUsProps> = ({
           <div className="flex flex-wrap justify-center items-center gap-4 pt-4">
             <button
               onClick={() => setActiveTab('estimate')}
-              className="bg-[#FF5D00] hover:bg-orange-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-xl shadow-orange-500/20 transition-all flex items-center gap-2 text-sm"
+              className="bg-[#01C6D7] hover:bg-[#2BD9E8] text-[#022938] font-bold px-6 py-3.5 rounded-xl shadow-xl shadow-orange-500/20 transition-all flex items-center gap-2 text-sm"
             >
               Book Delivery Now <ArrowRight className="w-4 h-4" />
             </button>
@@ -70,9 +70,9 @@ export const AboutUs: React.FC<AboutUsProps> = ({
 
       {/* 2. Key Metrics Bar */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-[#12141C] border border-zinc-800 p-6 rounded-2xl shadow-2xl">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-[#022938] border border-zinc-800 p-6 rounded-2xl shadow-2xl">
           <div className="p-4 border-r border-zinc-800/80 last:border-none text-center">
-            <p className="text-2xl sm:text-4xl font-extrabold text-[#FF5D00] font-mono">50,000+</p>
+            <p className="text-2xl sm:text-4xl font-extrabold text-[#017D8A] font-mono">50,000+</p>
             <p className="text-xs text-zinc-400 font-medium mt-1">Trips Completed</p>
           </div>
           <div className="p-4 border-r border-zinc-800/80 last:border-none text-center">
@@ -129,7 +129,7 @@ export const AboutUs: React.FC<AboutUsProps> = ({
 
           <div className="relative">
             <div className="bg-gradient-to-tr from-orange-500/20 to-zinc-800/40 p-1 rounded-3xl border border-zinc-800 shadow-2xl">
-              <div className="bg-[#12141C] p-8 rounded-[22px] space-y-6">
+              <div className="bg-[#022938] p-8 rounded-[22px] space-y-6">
                 <ClickitLogo size="lg" textColor="mixed" animated={true} />
                 <div className="border-t border-zinc-800 pt-6 space-y-4">
                   <div className="flex items-start gap-3">
@@ -178,7 +178,7 @@ export const AboutUs: React.FC<AboutUsProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#12141C] border border-zinc-800 p-6 rounded-2xl space-y-3 hover:border-orange-500/40 transition-all">
+            <div className="bg-[#022938] border border-zinc-800 p-6 rounded-2xl space-y-3 hover:border-orange-500/40 transition-all">
               <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center font-bold">
                 <Clock className="w-5 h-5" />
               </div>
@@ -188,7 +188,7 @@ export const AboutUs: React.FC<AboutUsProps> = ({
               </p>
             </div>
 
-            <div className="bg-[#12141C] border border-zinc-800 p-6 rounded-2xl space-y-3 hover:border-orange-500/40 transition-all">
+            <div className="bg-[#022938] border border-zinc-800 p-6 rounded-2xl space-y-3 hover:border-orange-500/40 transition-all">
               <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center font-bold">
                 <HeartHandshake className="w-5 h-5" />
               </div>
@@ -198,7 +198,7 @@ export const AboutUs: React.FC<AboutUsProps> = ({
               </p>
             </div>
 
-            <div className="bg-[#12141C] border border-zinc-800 p-6 rounded-2xl space-y-3 hover:border-orange-500/40 transition-all">
+            <div className="bg-[#022938] border border-zinc-800 p-6 rounded-2xl space-y-3 hover:border-orange-500/40 transition-all">
               <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center font-bold">
                 <TrendingUp className="w-5 h-5" />
               </div>
@@ -224,28 +224,28 @@ export const AboutUs: React.FC<AboutUsProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-[#12141C] border border-zinc-800 p-5 rounded-2xl space-y-2">
+          <div className="bg-[#022938] border border-zinc-800 p-5 rounded-2xl space-y-2">
             <div className="flex items-center gap-2 text-white font-bold text-sm">
               <MapPin className="w-4 h-4 text-orange-500" /> VKI Industrial Area Hub
             </div>
             <p className="text-xs text-zinc-400">Serving heavy machinery, hardware, and chemical manufacturing freight.</p>
           </div>
 
-          <div className="bg-[#12141C] border border-zinc-800 p-5 rounded-2xl space-y-2">
+          <div className="bg-[#022938] border border-zinc-800 p-5 rounded-2xl space-y-2">
             <div className="flex items-center gap-2 text-white font-bold text-sm">
               <MapPin className="w-4 h-4 text-orange-500" /> Sitapura Industrial Hub
             </div>
             <p className="text-xs text-zinc-400">Dedicated 2-wheeler & pickup fleet for gems, jewelry, and IT hardware.</p>
           </div>
 
-          <div className="bg-[#12141C] border border-zinc-800 p-5 rounded-2xl space-y-2">
+          <div className="bg-[#022938] border border-zinc-800 p-5 rounded-2xl space-y-2">
             <div className="flex items-center gap-2 text-white font-bold text-sm">
               <MapPin className="w-4 h-4 text-orange-500" /> Mansarovar & Sanganer
             </div>
             <p className="text-xs text-zinc-400">High-volume retail goods, textiles, and e-commerce last-mile hub.</p>
           </div>
 
-          <div className="bg-[#12141C] border border-zinc-800 p-5 rounded-2xl space-y-2">
+          <div className="bg-[#022938] border border-zinc-800 p-5 rounded-2xl space-y-2">
             <div className="flex items-center gap-2 text-white font-bold text-sm">
               <MapPin className="w-4 h-4 text-orange-500" /> Transport Nagar Gateway
             </div>
@@ -256,7 +256,7 @@ export const AboutUs: React.FC<AboutUsProps> = ({
 
       {/* 6. Call To Action Footer Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-r from-orange-600 via-[#FF5D00] to-amber-600 rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
+        <div className="bg-gradient-to-r from-orange-600 via-[#01C6D7] to-amber-600 rounded-3xl p-8 sm:p-12 text-[#022938] flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
           <div className="space-y-3 text-center lg:text-left">
             <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Ready to Simplify Your Logistics?</h3>
             <p className="text-orange-100 text-xs sm:text-sm max-w-xl">

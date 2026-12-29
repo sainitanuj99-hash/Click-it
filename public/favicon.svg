@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- Solid Black Background as in official uploaded icon -->
-  <rect width="512" height="512" fill="#000000" />
+  <!-- Solid navy background -->
+  <rect width="512" height="512" fill="#022938" />
   
   <!-- Centered Clickit Pin Geometry -->
   <g transform="translate(106, 100) scale(3.0)">
-    <!-- Orange C-Location Pin Body -->
+    <!-- C-Location Pin Body -->
     <path
       d="M 82.88 25.36 A 36 36 0 1 0 21.2 61.6 L 50 100 L 78.8 61.6 A 36 36 0 0 0 81.79 56.9 L 66.77 48.92 A 19 19 0 1 1 67.35 32.27 Z"
-      fill="#FF5D00"
+      fill="#01C6D7"
     />
     <!-- Subtle White Top Rim Accent Highlight -->
     <path

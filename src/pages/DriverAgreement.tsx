@@ -593,13 +593,13 @@ export default function DriverAgreement({ onNavigate, initialLang }: DriverAgree
   const currentSections = lang === 'hi' ? sectionsHi : sectionsEn;
 
   return (
-    <div className="min-h-screen bg-[#0B0C0E] text-zinc-100 font-sans pb-24">
+    <div className="min-h-screen bg-[#01151D] text-zinc-100 font-sans pb-24">
       {/* Top Header / Breadcrumb Bar with Language Switcher */}
       <div className="border-b border-zinc-800/80 bg-zinc-950/90 sticky top-0 z-20 backdrop-blur-md py-3.5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={() => onNavigate ? onNavigate('/') : window.history.back()}
-            className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-[#FF5D00] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-[#01C6D7] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> {lang === 'hi' ? 'मुख्य पृष्ठ पर लौटें' : 'Back to Home'}
           </button>
@@ -611,7 +611,7 @@ export default function DriverAgreement({ onNavigate, initialLang }: DriverAgree
                 onClick={() => handleLangChange('en')}
                 className={`px-3 py-1 text-xs font-bold rounded-md transition-all ${
                   lang === 'en'
-                    ? 'bg-[#FF5D00] text-white shadow-sm'
+                    ? 'bg-[#01C6D7] text-[#022938] shadow-sm'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -621,7 +621,7 @@ export default function DriverAgreement({ onNavigate, initialLang }: DriverAgree
                 onClick={() => handleLangChange('hi')}
                 className={`px-3 py-1 text-xs font-bold rounded-md transition-all ${
                   lang === 'hi'
-                    ? 'bg-[#FF5D00] text-white shadow-sm'
+                    ? 'bg-[#01C6D7] text-[#022938] shadow-sm'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -643,12 +643,12 @@ export default function DriverAgreement({ onNavigate, initialLang }: DriverAgree
           </h1>
 
           {/* Official Corporate Entity Table */}
-          <div className="mt-6 bg-[#12141C] border border-zinc-800 rounded-xl overflow-hidden text-xs sm:text-sm">
+          <div className="mt-6 bg-[#022938] border border-zinc-800 rounded-xl overflow-hidden text-xs sm:text-sm">
             <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-zinc-800/80">
               <div className="p-3 bg-zinc-900/60 font-semibold text-zinc-400 border-b sm:border-b-0 sm:border-r border-zinc-800/80">
                 {lang === 'hi' ? 'ब्रांड (Brand)' : 'Brand'}
               </div>
-              <div className="p-3 sm:col-span-2 text-white font-bold text-[#FF5D00]">
+              <div className="p-3 sm:col-span-2 text-white font-bold text-[#01C6D7]">
                 {companyDetails.brand}
               </div>
             </div>
@@ -696,10 +696,10 @@ export default function DriverAgreement({ onNavigate, initialLang }: DriverAgree
           {currentSections.map((sec) => (
             <section
               key={sec.num}
-              className="bg-[#12141C] border border-zinc-800/90 hover:border-zinc-700/80 rounded-2xl p-6 sm:p-7 shadow-sm transition-all"
+              className="bg-[#022938] border border-zinc-800/90 hover:border-zinc-700/80 rounded-2xl p-6 sm:p-7 shadow-sm transition-all"
             >
               <h2 className="text-base sm:text-lg font-bold text-white mb-4 flex items-start gap-2.5">
-                <span className="text-[#FF5D00] font-black shrink-0">{sec.num}.</span>
+                <span className="text-[#01C6D7] font-black shrink-0">{sec.num}.</span>
                 <span className="uppercase tracking-wide leading-snug">{sec.title}</span>
               </h2>
 
@@ -717,7 +717,7 @@ export default function DriverAgreement({ onNavigate, initialLang }: DriverAgree
         {/* Driver Partner Acknowledgement Form (Exact from Document Page 5 & 6) */}
         <div className="mt-12 bg-gradient-to-b from-[#151824] to-[#10121A] border-2 border-orange-500/30 rounded-2xl p-6 sm:p-8 shadow-xl">
           <div className="flex items-center gap-3 mb-4">
-            <UserCheck className="w-6 h-6 text-[#FF5D00]" />
+            <UserCheck className="w-6 h-6 text-[#01C6D7]" />
             <h3 className="text-lg sm:text-xl font-black text-white uppercase tracking-wide">
               {lang === 'hi' ? 'ड्राइवर पार्टनर पावती (DRIVER PARTNER ACKNOWLEDGEMENT)' : 'DRIVER PARTNER ACKNOWLEDGEMENT'}
             </h3>
@@ -731,42 +731,42 @@ export default function DriverAgreement({ onNavigate, initialLang }: DriverAgree
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm pt-2">
             <div className="bg-black/40 border border-zinc-800 p-3.5 rounded-xl">
-              <span className="text-zinc-500 block text-[11px] font-semibold uppercase">Driver Partner Name</span>
+              <span className="text-zinc-400 block text-[11px] font-semibold uppercase">Driver Partner Name</span>
               <div className="h-6 border-b border-dashed border-zinc-700 mt-1 text-zinc-400">
                 [Recorded on App Registration]
               </div>
             </div>
 
             <div className="bg-black/40 border border-zinc-800 p-3.5 rounded-xl">
-              <span className="text-zinc-500 block text-[11px] font-semibold uppercase">Mobile Number</span>
+              <span className="text-zinc-400 block text-[11px] font-semibold uppercase">Mobile Number</span>
               <div className="h-6 border-b border-dashed border-zinc-700 mt-1 text-zinc-400">
                 [Verified via OTP]
               </div>
             </div>
 
             <div className="bg-black/40 border border-zinc-800 p-3.5 rounded-xl">
-              <span className="text-zinc-500 block text-[11px] font-semibold uppercase">Driver Partner ID</span>
+              <span className="text-zinc-400 block text-[11px] font-semibold uppercase">Driver Partner ID</span>
               <div className="h-6 border-b border-dashed border-zinc-700 mt-1 text-zinc-400">
                 [Generated in Driver App]
               </div>
             </div>
 
             <div className="bg-black/40 border border-zinc-800 p-3.5 rounded-xl">
-              <span className="text-zinc-500 block text-[11px] font-semibold uppercase">Vehicle Number</span>
+              <span className="text-zinc-400 block text-[11px] font-semibold uppercase">Vehicle Number</span>
               <div className="h-6 border-b border-dashed border-zinc-700 mt-1 text-zinc-400">
                 [Commercial RC Verified]
               </div>
             </div>
 
             <div className="bg-black/40 border border-zinc-800 p-3.5 rounded-xl">
-              <span className="text-zinc-500 block text-[11px] font-semibold uppercase">Vehicle Type</span>
+              <span className="text-zinc-400 block text-[11px] font-semibold uppercase">Vehicle Type</span>
               <div className="h-6 border-b border-dashed border-zinc-700 mt-1 text-zinc-400">
                 [Selected Fleet Category]
               </div>
             </div>
 
             <div className="bg-black/40 border border-zinc-800 p-3.5 rounded-xl">
-              <span className="text-zinc-500 block text-[11px] font-semibold uppercase">Driving Licence No.</span>
+              <span className="text-zinc-400 block text-[11px] font-semibold uppercase">Driving Licence No.</span>
               <div className="h-6 border-b border-dashed border-zinc-700 mt-1 text-zinc-400">
                 [Transport DL Verified]
               </div>
@@ -803,7 +803,7 @@ export default function DriverAgreement({ onNavigate, initialLang }: DriverAgree
               {lang === 'hi' ? 'ड्राइवर पार्टनर अनुबंध' : 'Driver Partner Agreement'} • {companyDetails.version}
             </span>
           </div>
-          <div className="text-zinc-500 font-medium">
+          <div className="text-zinc-400 font-medium">
             Effective Date: 15 Sept 2026 • © 2026 Promovers Logistics Solutions Private Limited (Clickit). All rights reserved.
           </div>
         </div>

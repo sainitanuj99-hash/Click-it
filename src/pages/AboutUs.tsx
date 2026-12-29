@@ -101,13 +101,13 @@ export default function AboutUs({ onNavigate, initialLang }: AboutUsProps) {
   const current = content[lang];
 
   return (
-    <div className="min-h-screen bg-[#0B0C0E] text-zinc-100 font-sans pb-24">
+    <div className="min-h-screen bg-[#01151D] text-zinc-100 font-sans pb-24">
       {/* Top Bar with Language Switcher */}
       <div className="border-b border-zinc-800/80 bg-zinc-950/90 sticky top-0 z-20 backdrop-blur-md py-3.5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={() => onNavigate ? onNavigate('/') : window.history.back()}
-            className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-[#FF5D00] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-[#01C6D7] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> {lang === 'hi' ? 'मुख्य पृष्ठ पर लौटें' : 'Back to Home'}
           </button>
@@ -119,7 +119,7 @@ export default function AboutUs({ onNavigate, initialLang }: AboutUsProps) {
                 onClick={() => handleLangChange('en')}
                 className={`px-3 py-1 text-xs font-bold rounded-md transition-all ${
                   lang === 'en'
-                    ? 'bg-[#FF5D00] text-white shadow-sm'
+                    ? 'bg-[#01C6D7] text-[#022938] shadow-sm'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -129,7 +129,7 @@ export default function AboutUs({ onNavigate, initialLang }: AboutUsProps) {
                 onClick={() => handleLangChange('hi')}
                 className={`px-3 py-1 text-xs font-bold rounded-md transition-all ${
                   lang === 'hi'
-                    ? 'bg-[#FF5D00] text-white shadow-sm'
+                    ? 'bg-[#01C6D7] text-[#022938] shadow-sm'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -155,19 +155,19 @@ export default function AboutUs({ onNavigate, initialLang }: AboutUsProps) {
 
         {/* Intro Story Cards */}
         <div className="space-y-4 mb-10">
-          <div className="bg-[#12141C] border border-zinc-800 rounded-2xl p-6 shadow-md text-zinc-300 leading-relaxed text-sm sm:text-base">
+          <div className="bg-[#022938] border border-zinc-800 rounded-2xl p-6 shadow-md text-zinc-300 leading-relaxed text-sm sm:text-base">
             {current.p1}
           </div>
 
-          <div className="bg-[#12141C] border border-zinc-800 rounded-2xl p-6 shadow-md text-zinc-300 leading-relaxed text-sm sm:text-base">
+          <div className="bg-[#022938] border border-zinc-800 rounded-2xl p-6 shadow-md text-zinc-300 leading-relaxed text-sm sm:text-base">
             {current.p2}
           </div>
         </div>
 
         {/* What We Do */}
-        <section className="mb-10 bg-[#12141C] border border-zinc-800 rounded-2xl p-6 sm:p-7 shadow-sm">
+        <section className="mb-10 bg-[#022938] border border-zinc-800 rounded-2xl p-6 sm:p-7 shadow-sm">
           <h2 className="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2">
-            <span className="text-[#FF5D00]">{current.whatWeDoTitle}</span>
+            <span className="text-[#01C6D7]">{current.whatWeDoTitle}</span>
           </h2>
           <p className="text-zinc-300 leading-relaxed text-sm sm:text-base">
             {current.whatWeDoDesc}
@@ -177,16 +177,16 @@ export default function AboutUs({ onNavigate, initialLang }: AboutUsProps) {
         {/* Why ClickIt */}
         <section className="mb-10">
           <h2 className="text-lg sm:text-xl font-bold text-white mb-5 flex items-center gap-2">
-            <span className="text-[#FF5D00]">{current.whyTitle}</span>
+            <span className="text-[#01C6D7]">{current.whyTitle}</span>
           </h2>
           <div className="grid sm:grid-cols-2 gap-4">
             {current.features.map((f, i) => (
               <div 
                 key={i} 
-                className="bg-[#12141C] border border-zinc-800 hover:border-orange-500/40 transition-all rounded-2xl p-5 shadow-sm space-y-2"
+                className="bg-[#022938] border border-zinc-800 hover:border-orange-500/40 transition-all rounded-2xl p-5 shadow-sm space-y-2"
               >
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#FF5D00] shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#01C6D7] shrink-0" />
                   <h3 className="font-bold text-white text-base">{f.title}</h3>
                 </div>
                 <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed pl-6">
@@ -198,15 +198,15 @@ export default function AboutUs({ onNavigate, initialLang }: AboutUsProps) {
         </section>
 
         {/* Our Vision */}
-        <section className="bg-gradient-to-r from-[#12141C] to-zinc-900 border border-zinc-800 rounded-2xl p-6 sm:p-7 shadow-sm mb-10">
+        <section className="bg-gradient-to-r from-[#022938] to-zinc-900 border border-zinc-800 rounded-2xl p-6 sm:p-7 shadow-sm mb-10">
           <h2 className="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2">
-            <Eye className="w-5 h-5 text-[#FF5D00]" />
-            <span className="text-[#FF5D00]">{current.visionTitle}</span>
+            <Eye className="w-5 h-5 text-[#01C6D7]" />
+            <span className="text-[#01C6D7]">{current.visionTitle}</span>
           </h2>
           <p className="text-zinc-300 leading-relaxed text-sm sm:text-base mb-4">
             {current.visionDesc}
           </p>
-          <div className="inline-block bg-orange-500/10 border border-orange-500/20 px-4 py-2 rounded-xl text-[#FF5D00] font-bold text-sm tracking-wide">
+          <div className="inline-block bg-orange-500/10 border border-orange-500/20 px-4 py-2 rounded-xl text-[#01C6D7] font-bold text-sm tracking-wide">
             "{current.motto}"
           </div>
         </section>
@@ -219,7 +219,7 @@ export default function AboutUs({ onNavigate, initialLang }: AboutUsProps) {
               {lang === 'hi' ? 'क्लिकइट' : 'Clickit'} • Version 1.0
             </span>
           </div>
-          <div className="text-zinc-500 font-medium">
+          <div className="text-zinc-400 font-medium">
             Promovers Logistics Solutions Private Limited (Clickit) • Jaipur, Rajasthan • All rights reserved.
           </div>
         </div>

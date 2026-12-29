@@ -104,16 +104,16 @@ export const EnterpriseQuoteModal: React.FC<EnterpriseQuoteModalProps> = ({ isOp
     onClose();
   };
 
-  const inputClass = 'w-full bg-zinc-950 text-sm text-white rounded-xl px-3.5 py-2.5 border border-zinc-800 focus:border-[#FF5D00] focus:outline-none placeholder:text-zinc-600';
+  const inputClass = 'w-full bg-zinc-950 text-sm text-white rounded-xl px-3.5 py-2.5 border border-zinc-800 focus:border-[#01C6D7] focus:outline-none placeholder:text-zinc-600';
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title">
-      <div className="bg-[#12141A] border border-zinc-800 rounded-3xl max-w-2xl w-full p-4 sm:p-8 shadow-2xl relative space-y-5 my-4 sm:my-8 text-white overflow-hidden">
+      <div className="bg-[#022938] border border-zinc-800 rounded-3xl max-w-2xl w-full p-4 sm:p-8 shadow-2xl relative space-y-5 my-4 sm:my-8 text-white overflow-hidden">
 
         {/* Header */}
         <div className="flex items-center justify-between border-b border-zinc-800 pb-4 min-w-0">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-orange-500/20 text-[#FF5D00] border border-orange-500/30 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-orange-500/20 text-[#01C6D7] border border-orange-500/30 flex items-center justify-center shrink-0">
               <Building2 className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -138,7 +138,7 @@ export const EnterpriseQuoteModal: React.FC<EnterpriseQuoteModalProps> = ({ isOp
             <button
               type="button"
               onClick={handleClose}
-              className="bg-[#FF5D00] hover:bg-orange-600 text-white font-bold text-sm px-6 py-2.5 rounded-xl"
+              className="bg-[#01C6D7] hover:bg-[#2BD9E8] text-[#022938] font-bold text-sm px-6 py-2.5 rounded-xl"
             >
               Back to Clickit
             </button>
@@ -233,7 +233,7 @@ export const EnterpriseQuoteModal: React.FC<EnterpriseQuoteModalProps> = ({ isOp
                 placeholder="e.g. Daily Tata Ace for store restocking between VKIA and Malviya Nagar"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full bg-zinc-950 text-sm text-white rounded-xl p-3 border border-zinc-800 focus:border-[#FF5D00] focus:outline-none placeholder:text-zinc-600"
+                className="w-full bg-zinc-950 text-sm text-white rounded-xl p-3 border border-zinc-800 focus:border-[#01C6D7] focus:outline-none placeholder:text-zinc-600"
               />
             </div>
 
@@ -247,7 +247,7 @@ export const EnterpriseQuoteModal: React.FC<EnterpriseQuoteModalProps> = ({ isOp
                   type="button"
                   onClick={handleFetchAiAdvisor}
                   disabled={isAiLoading}
-                  className="bg-[#FF5D00]/20 hover:bg-[#FF5D00]/40 text-orange-300 text-xs font-bold px-3 py-1.5 rounded-lg border border-orange-500/30 transition-colors disabled:cursor-wait"
+                  className="bg-[#01C6D7]/20 hover:bg-[#01C6D7]/40 text-orange-300 text-xs font-bold px-3 py-1.5 rounded-lg border border-orange-500/30 transition-colors disabled:cursor-wait"
                 >
                   {isAiLoading ? 'Analyzing…' : 'Run AI Analysis'}
                 </button>
@@ -291,7 +291,7 @@ export const EnterpriseQuoteModal: React.FC<EnterpriseQuoteModalProps> = ({ isOp
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-2/3 bg-[#FF5D00] hover:bg-orange-600 disabled:opacity-70 disabled:cursor-wait text-white text-sm font-extrabold py-3 rounded-xl shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2"
+                className="w-2/3 bg-[#01C6D7] hover:bg-[#2BD9E8] disabled:opacity-70 disabled:cursor-wait text-[#022938] text-sm font-extrabold py-3 rounded-xl shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2"
               >
                 {status === 'sending' ? (
                   <>Sending… <Loader2 className="w-4 h-4 animate-spin" /></>

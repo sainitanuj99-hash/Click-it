@@ -46,7 +46,7 @@ export const PartnerModal: React.FC<PartnerModalProps> = ({ isOpen, onClose }) =
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="partner-modal-title">
-      <div className="bg-[#12141A] border border-zinc-800 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl relative text-white">
+      <div className="bg-[#022938] border border-zinc-800 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl relative text-white">
 
         <button
           type="button"
@@ -64,7 +64,7 @@ export const PartnerModal: React.FC<PartnerModalProps> = ({ isOpen, onClose }) =
                 Partner Onboarding
               </span>
               <h2 id="partner-modal-title" className="text-2xl font-black text-white pt-1">
-                Become a <span className="text-[#FF5D00]">Clickit</span> Delivery Partner
+                Become a <span className="text-[#01C6D7]">Clickit</span> Delivery Partner
               </h2>
               <p className="text-xs text-zinc-400">
                 Earn up to ₹45,000/month with flexible hours, trip-by-trip earnings, and attractive bonus incentives.
@@ -186,7 +186,7 @@ export const PartnerModal: React.FC<PartnerModalProps> = ({ isOpen, onClose }) =
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full bg-[#FF5D00] hover:bg-orange-600 disabled:opacity-70 disabled:cursor-wait text-white font-bold py-3 rounded-xl text-sm transition-colors shadow-lg shadow-orange-500/25 flex items-center justify-center gap-1.5"
+                className="w-full bg-[#01C6D7] hover:bg-[#2BD9E8] disabled:opacity-70 disabled:cursor-wait text-[#022938] font-bold py-3 rounded-xl text-sm transition-colors shadow-lg shadow-orange-500/25 flex items-center justify-center gap-1.5"
               >
                 {status === 'sending' ? (
                   <>Sending… <Loader2 className="w-4 h-4 animate-spin" /></>
@@ -208,7 +208,7 @@ export const PartnerModal: React.FC<PartnerModalProps> = ({ isOpen, onClose }) =
             <button
               type="button"
               onClick={handleClose}
-              className="bg-[#FF5D00] hover:bg-orange-600 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition-colors"
+              className="bg-[#01C6D7] hover:bg-[#2BD9E8] text-[#022938] font-bold text-sm px-6 py-2.5 rounded-xl transition-colors"
             >
               Done
             </button>

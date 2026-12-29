@@ -115,7 +115,7 @@ export default function AppDownload() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6 bg-zinc-50 dark:bg-[#07080C] text-zinc-900 dark:text-zinc-100 font-sans antialiased transition-colors duration-200">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6 bg-zinc-50 dark:bg-[#01151D] text-zinc-900 dark:text-zinc-100 font-sans antialiased transition-colors duration-200">
       
       {/* Fallback for users with JavaScript disabled */}
       <noscript>
@@ -125,10 +125,10 @@ export default function AppDownload() {
       </noscript>
 
       {/* Main Container / Card */}
-      <main className="w-full max-w-md bg-white dark:bg-[#12141C] border border-zinc-200/90 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-xl dark:shadow-2xl shadow-zinc-200/50 dark:shadow-black/60 text-center relative overflow-hidden">
+      <main className="w-full max-w-md bg-white dark:bg-[#022938] border border-zinc-200/90 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-xl dark:shadow-2xl shadow-zinc-200/50 dark:shadow-black/60 text-center relative overflow-hidden">
         
         {/* Subtle Brand Accent Glow */}
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-48 h-48 bg-[#FF5D00]/15 dark:bg-[#FF5D00]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-48 h-48 bg-[#01C6D7]/15 dark:bg-[#01C6D7]/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Brand App Icon: Official Clickit App Icon (Uploaded Wordmark on Black) */}
         <div className="relative mx-auto mb-5 flex items-center justify-center select-none transition-transform hover:scale-105 duration-200">
@@ -141,7 +141,7 @@ export default function AppDownload() {
              ========================================================================= */
           <div className="space-y-4 py-2">
             <div className="inline-flex items-center justify-center">
-              <div className="w-8 h-8 border-3 border-zinc-200 dark:border-zinc-800 border-t-[#FF5D00] rounded-full animate-spin" />
+              <div className="w-8 h-8 border-3 border-zinc-200 dark:border-zinc-800 border-t-[#01C6D7] rounded-full animate-spin" />
             </div>
 
             <div className="space-y-1">
@@ -157,7 +157,7 @@ export default function AppDownload() {
               If the store didn’t open automatically,{' '}
               <a
                 href={targetStoreUrl}
-                className="text-[#FF5D00] hover:text-orange-600 font-semibold underline underline-offset-2"
+                className="text-[#017D8A] hover:text-orange-600 font-semibold underline underline-offset-2"
               >
                 tap here to open
               </a>.

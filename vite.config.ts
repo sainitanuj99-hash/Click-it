@@ -23,6 +23,10 @@ export default defineConfig(() => {
         output: {
           manualChunks(id) {
             if (id.includes('node_modules')) {
+              // Only the homepage's 3D street needs three.js; keep it out of every other page.
+              if (id.includes('/node_modules/three/')) {
+                return 'vendor-three';
+              }
               if (id.includes('lucide-react')) {
                 return 'vendor-icons';
               }
