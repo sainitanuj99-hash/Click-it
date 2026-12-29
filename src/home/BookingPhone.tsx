@@ -34,7 +34,7 @@ const CityMap = ({ live = false }: { live?: boolean }) => (
       <circle cx="50" cy="40" r="22" fill="#fff" />
       <path fill="#01A9BA" d="M 82.88 25.36 A 36 36 0 1 0 21.2 61.6 L 50 100 L 78.8 61.6 A 36 36 0 0 0 81.79 56.9 L 66.77 48.92 A 19 19 0 1 1 67.35 32.27 Z" />
     </g>}
-    {live && <g className="van"><circle className="ping" r="13" fill="#01c6d7" /><circle r="11" fill="#022938" stroke="#fff" strokeWidth="3" /><circle r="4" fill="#01c6d7" /></g>}
+    {live && <g className="van"><circle className="ping" r="19" fill="#01c6d7" /><circle r="11" fill="#022938" stroke="#fff" strokeWidth="3" /><circle r="4" fill="#01c6d7" /></g>}
   </svg>
 );
 
@@ -56,7 +56,7 @@ export default function BookingPhone() {
         <div className="demo">
           <div className="hold" id="hold" aria-hidden="true">
             <div className="ph" id="ph">
-              {Array.from({ length: 12 }, (_, i) => <i key={i} className="edge" style={{ transform: `translateZ(${i * 2 - 12}px)` }} />)}
+              {Array.from({ length: 6 }, (_, i) => <i key={i} className="edge" style={{ transform: `translateZ(${i * 4.6 - 12}px)` }} />)}
               <div className="face">
                 <div className="scr">
                   <div className="pane on">
@@ -103,11 +103,9 @@ export default function BookingPhone() {
                   <div className="sys"><b>9:41</b><span><Signal size={14} /><Wifi size={14} /><BatteryFull size={18} /></span></div>
                   <i className="isle" /><i className="home-bar" />
                 </div>
-                <i className="glare" />
+                <div className="glare"><i id="glare" /></div>
               </div>
-              <div className="pop pin on">
-                <div>{Array.from({ length: 9 }, (_, i) => <img key={i} src="/images/home/pin.svg" alt="" loading="lazy" style={{ transform: `translateZ(${i * 2 - 8}px)` }} />)}</div>
-              </div>
+              <div className="pop pin on"><img src="/images/home/pin-3d.svg" alt="" loading="lazy" /></div>
               <div className="pop van3"><img src="/images/home/v-three-wheeler.webp" alt="" loading="lazy" /></div>
               <div className="pop chip"><i><ArrowRight size={18} /></i><span>Tracking link sent<br />to the receiver</span></div>
               <div className="pop chip"><i><Check size={18} strokeWidth={3} /></i><span>Goods handed over</span></div>

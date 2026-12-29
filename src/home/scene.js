@@ -189,7 +189,7 @@ export function createScene(canvas, { still = false } = {}) {
   function setLoad(i, kgFraction) { const ch = i !== cur; load = kgFraction; if (ch) { const up = i > cur, o = fleet[cur], v = fleet[i]; moves.length = 0; fleet.forEach(f => { if (f !== o && f !== v) f.g.visible = false }); v.g.visible = true; v.drop.fill(0); prev = cur; cur = i;
       if (still) { if (o) o.g.visible = false; v.x = 0 } else { const S = span() + 2; v.x = up ? -S : S; moves.push({ v, a: v.x, b: 0, t: -(o ? .28 : 0), d: 1.5, e: outExpo }); if (o) moves.push({ v: o, a: o.x, b: up ? S : -S, t: 0, d: .62, e: inCubic, hide: 1 }) } }
     dirty = true }
-  let quality = 1, slow = 0, lite = 0; // on slow devices shadows go first, then a little resolution, never below one pixel per pixel
+  let quality = 1, slow = 0, lite = 0; // slow devices lose a little resolution, never below one pixel per pixel
   const size = () => { W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return; renderer.setPixelRatio(Math.max(1, Math.min(devicePixelRatio, 2) * quality)); renderer.setSize(W, H, false); cam.aspect = W / H; dirty = true };
   const sizer = new ResizeObserver(size); sizer.observe(canvas); size();
   const onMove = e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5 } }; addEventListener('pointermove', onMove, { passive: true });
@@ -209,15 +209,21 @@ export function createScene(canvas, { still = false } = {}) {
     const tan = Math.tan(cam.fov * Math.PI / 360), need = Math.max(cam.aspect > 1 ? (v.card ? 9.4 : 10.6) + v.len * .85 : 0, (v.len * 1.0 + 1.0) / (2 * tan * cam.aspect)); zoom ||= need; zoom += (need - zoom) * (still ? 1 : Math.min(1, dt * 2.6)); D = zoom; scene.fog.near = D + 5; scene.fog.far = D + 50;
     azBase += ((v.az || .44) - azBase) * (still ? 1 : Math.min(1, dt * 2.2)); const az = azBase + ax * (v.card ? -.07 : -.16), el = .078 + ay * .035; cam.position.set(Math.sin(az) * Math.cos(el) * D, .95 + Math.sin(el) * D, Math.cos(az) * Math.cos(el) * D); cam.lookAt(0, .95, 0); fleet.forEach(f => { if (f.card) f.card.rotation.y = f.pivot.rotation.y = az });
     cam.setViewOffset(W, H, 0, -H * (cam.aspect > 1 ? .262 : .25), W, H) }
-  let last = performance.now(), vis = true, raf = 0; const seen = new IntersectionObserver(e => { vis = e[0].isIntersecting }); seen.observe(canvas);
+  // Prepare every vehicle's materials and textures up front, so none is built mid-scroll.
+  let warm = false;
+  const withAll = f => { const was = fleet.map(v => v.g.visible); fleet.forEach(v => { v.g.visible = true }); try { return f() } finally { fleet.forEach((v, i) => { v.g.visible = was[i] }) } };
+  const start = () => { if (raf < 0) return; withAll(() => renderer.render(scene, cam)); warm = true; dirty = true };
+  let last = performance.now(), vis = true, raf = 0; let full = true; const seen = new IntersectionObserver(e => { const r = e[e.length - 1].intersectionRatio; vis = r > .4; full = r > .9 }, { threshold: [0, .4, .9] }); seen.observe(canvas);
   const busy = () => moves.length || Math.abs(sinkV) > .002 || (fleet[cur] && fleet[cur].drop.some(k => k > 0 && k < 1));
-  const tick = t => { const raw = (t - last) / 1000, dt = Math.min(.05, Math.max(0, raw)); last = t; if (vis && playing && raw > 0 && raw < .5) { slow += raw > .023 ? 1 : -.5; slow = Math.max(0, slow); if (slow > 45 && lite < 3) { lite++; slow = 0; if (lite === 1) { sun.castShadow = false } else { quality -= .2; size() } } } if (vis && (playing || busy() || dirty)) { dirty = false; step(dt || .016); renderer.render(scene, cam) } raf = requestAnimationFrame(tick) };
+  const tick = t => { const raw = (t - last) / 1000, dt = Math.min(.05, Math.max(0, raw)); last = t; if (full && playing && raw > 0 && raw < .5) { slow += raw > .023 ? 1 : -.5; slow = Math.max(0, slow); if (slow > 45 && lite < 3) { lite++; slow = 0; quality -= .2; size() /* never toggle shadows here: that recompiles every material and freezes the page */ } } if (warm && vis && (playing || busy() || dirty)) { dirty = false; step(dt || .016); renderer.render(scene, cam) } raf = requestAnimationFrame(tick) };
   raf = requestAnimationFrame(tick);
+  const ready = withAll(() => renderer.compileAsync(scene, cam)).then(start, start);
   return {
+    ready,
     setLoad,
     play(p) { playing = p; dirty = true },
     dispose() {
-      cancelAnimationFrame(raf); sizer.disconnect(); seen.disconnect(); removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(raf); raf = -1; sizer.disconnect(); seen.disconnect(); removeEventListener('pointermove', onMove);
       scene.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { m.map?.dispose(); m.dispose() } });
       scene.environment?.dispose(); pm.dispose(); renderer.dispose(); renderer.forceContextLoss();
     },

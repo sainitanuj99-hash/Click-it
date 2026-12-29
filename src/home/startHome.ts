@@ -1,7 +1,7 @@
 import { APP_STORE_URL, PLAY_STORE_URL } from '../data/mockData';
 import { startPhone } from './startPhone';
 
-type View = { setLoad(vehicle: number, fill: number): void; play(on: boolean): void; dispose(): void };
+type View = { ready: Promise<void>; setLoad(vehicle: number, fill: number): void; play(on: boolean): void; dispose(): void };
 
 /** iPhones and iPads get the App Store; everything else gets Google Play. */
 export const appLinkForDevice = (): string =>
@@ -79,7 +79,7 @@ export function startHome(root: HTMLElement): () => void {
     frame = requestAnimationFrame(tick);
     const dt = Math.min(60, now - prev);
     prev = now;
-    if (!auto || !playing || !view || scrollY > innerHeight * 0.9) return;
+    if (!auto || !playing || !view || scrollY > innerHeight * 0.55) return;
     clock += dt;
     if (clock >= LAP) { clock -= LAP; car = (car + 1) % 4; from = +slider.value; }
     const start = car * 25 + 4;
@@ -131,7 +131,7 @@ export function startHome(root: HTMLElement): () => void {
       view = createScene(canvas, { still }) as View;
       view.setLoad(...wanted);
       view.play(playing);
-      requestAnimationFrame(() => requestAnimationFrame(() => canvas.classList.add('ok')));
+      view.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => canvas.classList.add('ok'))));
     })
     .catch((err) => {
       // No 3D graphics on this device: show a still of the same street instead.

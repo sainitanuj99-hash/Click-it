@@ -38,7 +38,17 @@ export function startPhone(root: HTMLElement, still: boolean, isPlaying: () => b
 
   section.classList.add('scrub');
   let step = -1;
-  let clips: Animation[] = [];
+  // Take over every screen's CSS animations once, so scrolling only has to set their time.
+  const clips = panes.map((p) => p.getAnimations({ subtree: true }).map((anim) => {
+    anim.pause();
+    const t = anim.effect!.getComputedTiming();
+    return { anim, from: t.delay ?? 0, to: t.endTime as number, at: -1 };
+  }));
+  const glare = $('#glare');
+  let filled = '';
+  let shownFare = '';
+  let shownEta = '';
+  let length = 0;
   let height = 0;
   let pos = NaN;
   let prev = 0;
@@ -51,15 +61,13 @@ export function startPhone(root: HTMLElement, still: boolean, isPlaying: () => b
     height = document.documentElement.clientHeight;
     const narrow = innerWidth <= 860;
     section.style.setProperty('--fit', clamp((height - (narrow ? 236 : 140)) / 700, 0.55, 1).toFixed(3));
+    length = (section.offsetHeight - height) / 4;
   };
 
   const setStep = (k: number) => {
     step = k;
     panes.forEach((p, i) => { p.classList.toggle('on', i === k); p.classList.toggle('was', i === k - 1); p.style.transform = ''; });
     items.forEach((el, i) => el.classList.toggle('on', i === k));
-    // Take over the new screen's CSS animations so scrolling sets their time.
-    clips = panes[k].getAnimations({ subtree: true }).filter((a) => a.effect?.getTiming().iterations === 1);
-    clips.forEach((a) => a.pause());
   };
 
   const tick = (now: number) => {
@@ -67,9 +75,9 @@ export function startPhone(root: HTMLElement, still: boolean, isPlaying: () => b
     const dt = Math.min(60, now - prev);
     prev = now;
     const top = section.getBoundingClientRect().top;
-    const part = (section.offsetHeight - height) / 4;
+    const part = length;
     const goal = clamp(-top / part, -1, 4);
-    pos = Number.isNaN(pos) ? goal : pos + (goal - pos) * (1 - Math.exp(-dt / 100));
+    pos = Number.isNaN(pos) ? goal : pos + (goal - pos) * (1 - Math.exp(-dt / 55));
     if (Math.abs(goal - pos) < 0.0005) pos = goal;
 
     const k = clamp(Math.floor(pos), 0, 3);
@@ -78,29 +86,39 @@ export function startPhone(root: HTMLElement, still: boolean, isPlaying: () => b
 
     // The first screen starts filling just before the section locks in place.
     const time = clamp(k ? (local + 0.03) / 0.85 : (local + 0.3) / 1.12) * TIMELINE;
-    clips.forEach((a) => { a.currentTime = time; });
-    items.forEach((el, i) => el.style.setProperty('--s', (i < k ? 1 : i > k ? 0 : clamp(local)).toFixed(3)));
+    // Touch only what changed: an animation outside its own window costs nothing.
+    clips[k].forEach((c) => {
+      const at = clamp(time, c.from, c.to);
+      if (at !== c.at) { c.at = at; c.anim.currentTime = at; }
+    });
+    const bar = `${k} ${clamp(local).toFixed(3)}`;
+    if (bar !== filled) {
+      filled = bar;
+      items.forEach((el, i) => el.style.setProperty('--s', (i < k ? 1 : i > k ? 0 : clamp(local)).toFixed(3)));
+    }
     pops.forEach((p, i) => p.classList.toggle('on', i === k && time > POP_AT[k]));
     if (k) {
       const slide = 1 - (1 - clamp(local / SLIDE)) ** 3;
       panes[k].style.transform = `translateX(${(100 - slide * 100).toFixed(2)}%)`;
       panes[k - 1].style.transform = `translateX(${(slide * -28).toFixed(2)}%)`;
     }
-    if (k === 1) fare.textContent = `₹${(182 * (1 - (1 - clamp((time - 1000) / 900)) ** 3)).toFixed(2)}`;
-    if (k === 2) eta.textContent = `${Math.round(18 - 12 * clamp((time - 500) / 3900))} min`;
+    const f = `₹${(182 * (1 - (1 - clamp((time - 1000) / 900)) ** 3)).toFixed(2)}`;
+    if (k === 1 && f !== shownFare) fare.textContent = shownFare = f;
+    const m = `${Math.round(18 - 12 * clamp((time - 500) / 3900))} min`;
+    if (k === 2 && m !== shownEta) eta.textContent = shownEta = m;
 
     // The handset swings round as the section arrives, then turns between steps.
     const arrive = smooth(1 + (pos * part) / (height * 0.85));
     const turn = smooth((local - 0.72) / 0.28);
     const next = POSES[Math.min(3, k + 1)];
     const alive = isPlaying() ? 1 : 0;
-    mouse.forEach((m, i) => { lean[i] += (m - lean[i]) * (1 - Math.exp(-dt / 300)); });
+    mouse.forEach((v, i) => { lean[i] += (v - lean[i]) * (1 - Math.exp(-dt / 300)); });
     const r = POSES[k].map((v, i) => EDGE_ON[i] + (v + (next[i] - v) * turn - EDGE_ON[i]) * arrive);
     const rx = r[0] - lean[1] * 7 + Math.sin(now / 1700) * alive;
     const ry = r[1] + lean[0] * 10 + Math.sin(now / 2300) * 1.6 * alive;
     const y = (1 - arrive) * 170 + Math.sin(now / 1500) * 4 * alive;
     phone.style.transform = `translateY(${y.toFixed(2)}px) scale(${(0.82 + 0.18 * arrive).toFixed(3)}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${r[2].toFixed(2)}deg)`;
-    phone.style.setProperty('--g', `${(ry * 2.2).toFixed(1)}%`);
+    glare.style.transform = `translateX(${(ry * 1.6).toFixed(1)}%)`;
   };
 
   fit();
