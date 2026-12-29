@@ -51,8 +51,8 @@
   .stops span, .stat b { position: relative; display: flex; align-items: center; gap: 10px; }
   .stops i { width: 11px; height: 11px; border-radius: 50%; border: 3px solid #01c6d7; }
   .stops span + span::before { content: ""; position: absolute; left: 5px; bottom: calc(50% + 7px); height: 17px; border-left: 2px dotted #ffffff80; }
-  .map { position: relative; flex: 1; contain: strict; will-change: transform; border-radius: 16px; overflow: hidden; }
-  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .map { position: relative; flex: 1; contain: strict; border-radius: 16px; overflow: hidden; }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
   .rt { stroke-dasharray: 1; } .ping { opacity: .3; }
   .fleet { flex: 1; display: grid; gap: 8px; }
   .fleet .card { display: grid; grid-template-columns: 82px 1fr auto; align-items: center; gap: 10px; padding: 6px 12px 6px 8px; }
@@ -61,7 +61,7 @@
   .fleet .pk { border-color: #01c6d7; background: #01c6d72e; box-shadow: 0 0 0 1px #01c6d7; }
   .pay { display: flex; justify-content: space-between; align-items: center; }
   .pay b { font-size: 24px; font-variant-numeric: tabular-nums; }
-  .eta { position: absolute; left: 10px; top: 10px; padding: 7px 12px; border-radius: 10px; background: #022938; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .eta { will-change: transform; position: absolute; left: 10px; top: 10px; padding: 7px 12px; border-radius: 10px; background: #022938; font-size: 13px; font-variant-numeric: tabular-nums; }
   .van { offset-path: path("M48 214 L74 186 L66 150 L112 132 L128 160 L170 138 L160 96 L206 70"); offset-rotate: 0deg; offset-distance: 78%; }
   .drv { display: flex; align-items: center; gap: 10px; }
   .drv img { width: 58px; height: 40px; object-fit: contain; }

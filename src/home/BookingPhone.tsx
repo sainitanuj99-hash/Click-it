@@ -17,7 +17,8 @@ const FLEET = [
   ['pickup', '8ft Pickup', '1,500 kg'],
 ];
 
-const CityMap = ({ live = false }: { live?: boolean }) => (
+/* Two stacked drawings: the city never changes, so only the light route layer is redrawn while it plays. */
+const CityMap = ({ live = false }: { live?: boolean }) => (<>
   <svg viewBox="0 0 256 260" preserveAspectRatio="xMidYMid slice">
     <rect width="256" height="260" fill="#e9f3f5" />
     <path d="M0 40h58v52H0zM176 176h80v52h-80z" fill="#bfe8d4" />
@@ -27,6 +28,8 @@ const CityMap = ({ live = false }: { live?: boolean }) => (
       <path strokeWidth="5" d="M-10 20 270-20M60-10 128 270M196-10 260 180M-10 160 270 92M-10 80 200 20M20 260 270 190M110-10 176 270" />
     </g>
     <path d={ROUTE} fill="none" stroke="#02293833" strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" />
+  </svg>
+  <svg viewBox="0 0 256 260" preserveAspectRatio="xMidYMid slice">
     <path className="rt" pathLength="1" d={ROUTE} fill="none" stroke={live ? '#01a9ba' : '#022938'} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
     <circle cx="48" cy="214" r="7" fill="#fff" stroke="#022938" strokeWidth="4" />
     <circle className="stop" cx="128" cy="160" r="6" fill="#fff" stroke="#01a9ba" strokeWidth="4" />
@@ -36,7 +39,7 @@ const CityMap = ({ live = false }: { live?: boolean }) => (
     </g>}
     {live && <g className="van"><circle className="ping" r="19" fill="#01c6d7" /><circle r="11" fill="#022938" stroke="#fff" strokeWidth="3" /><circle r="4" fill="#01c6d7" /></g>}
   </svg>
-);
+</>);
 
 const Bar = ({ title }: { title: string }) => <div className="bar"><i><ChevronLeft size={16} /></i><b>{title}</b></div>;
 
