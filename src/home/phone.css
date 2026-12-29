@@ -109,6 +109,12 @@
   .big .rt { stroke-dashoffset: .22; }
 
   @media (max-width: 1080px) { .how { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 32px; } .pop.van3 { right: -84px; width: 180px; } .pop.chip { left: -34px; } .pop.chip:last-child { right: -34px; } }
+  /* Short laptop screens: the whole handset fits below the menu. */
+  @media (min-width: 861px) and (max-height: 800px) {
+    #how { padding-block: 84px 56px; }
+    .hold { height: 566px; } .hold::before { inset: 40px 0 30px; } .hold::after { bottom: 36px; } .ph { zoom: .82; }
+    .how { row-gap: 14px; } .how h2 { margin-top: 12px; font-size: clamp(30px, 3.4vw, 42px); } .steps { gap: 0; } .steps li { padding-block: 10px; } .steps li::before, .steps li::after { top: 12px; bottom: 12px; }
+  }
   @media (max-width: 860px) {
     .how { grid-template: "h" auto "demo" auto "s" auto / minmax(0, 1fr); } .how h2 { max-width: none; margin-top: 0; }
   }
