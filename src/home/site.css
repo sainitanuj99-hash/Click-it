@@ -30,26 +30,42 @@
 @media(max-width:520px) { .ck-store{padding-inline:16px} }
 @keyframes shim{to{transform:translateX(100%)}}
 .ck-nav {
-  &{position:fixed;z-index:50;top:14px;left:0;right:0}
+  &{position:fixed;z-index:50;top:30px;left:0;right:0;pointer-events:none}
   & .in{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
-  & .in>div{display:flex;align-items:center;gap:28px;background:var(--ink);color:#fff;border-radius:16px;box-shadow:0 0 0 1px #01c6d740,0 12px 30px -14px #01151d;padding:9px 9px 9px 20px}
+  & .bar{pointer-events:auto;position:relative;display:flex;align-items:center;gap:14px;background:linear-gradient(100deg,#022938 30%,#04526a 78%,#0389a0);color:#fff;border-radius:18px;box-shadow:inset 0 0 0 1px #6be8f12e,0 16px 34px -16px #01151dcc;padding:6px 6px 6px 22px}
   & .logo{margin-right:auto;flex:none}
   & .logo img{display:block;height:30px;width:auto}
-  & .wide{display:flex;align-items:center;gap:26px}
-  & button{border:0;background:none;color:inherit;cursor:pointer;font:inherit}
   & a, & .l{text-decoration:none;font-size:14px;font-weight:600;color:#fff}
+  & button{border:0;background:none;color:inherit;cursor:pointer;font:inherit}
   & a.ck-btn{color:var(--ink)}
-  & .l{padding:10px 0;opacity:.85}
-  & .l:hover{opacity:1;color:#5fe6f1}
-  & .l[aria-current]{opacity:1;color:var(--or)}
-  & .menu{display:none;place-items:center;width:44px;height:44px;border-radius:10px}
-  & .drop{margin-top:8px;padding:10px 20px;border-radius:16px;background:var(--ink);box-shadow:0 0 0 1px #01c6d740,0 24px 40px -14px #01151d;display:grid}
-  & .drop .l{display:block;text-align:left;padding:13px 0;font-size:16px;border-top:1px solid #ffffff1f}
-  & .drop .l:first-child{border:0}
-  & .ck-btn{min-height:44px;font-size:14px;font-weight:900;padding-inline:16px;gap:8px;box-shadow:0 4px 6px -1px #01c6d740}
-  @media(max-width:900px) { & .wide{display:none} & .menu{display:grid} & .in>div{gap:8px} }
+
+  /* the road along the top edge */
+  & .road{position:absolute;left:16px;right:16px;top:-1px;height:3px;border-radius:3px;pointer-events:none;background:repeating-linear-gradient(90deg,#8fdbe4 0 9px,#8fdbe400 9px 17px)}
+  & .done{position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,#01c6d7,#6be8f1);transform:scaleX(0);transform-origin:left}
+  & .truck{position:absolute;left:0;bottom:1px;width:46px;height:28px;max-width:none;transform-origin:50% 100%;will-change:transform;filter:drop-shadow(0 0 1px #6be8f1)}
+  & .pin{position:absolute;right:-3px;bottom:2px;width:20px;height:21px;max-width:none;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+  & .pin.hit{transform:scale(1.45)}
+
+  /* links with one sliding highlight */
+  & .wide{position:relative;display:flex;align-items:center;padding:4px;border-radius:13px;background:#01151d6b}
+  & .glow{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:10px;background:linear-gradient(100deg,#01c6d7,#6be8f1);transition:transform .45s var(--ease),width .45s var(--ease),opacity .25s}
+  & .l{position:relative;padding:8px 15px;line-height:20px;border-radius:10px;white-space:nowrap;transition:color .25s}
+  & .l svg{display:none}
+  & .wide:not(:hover,:focus-within) .l[aria-current], & .wide .l:hover, & .wide .l:focus-visible{color:var(--ink)}
+  & .l:focus-visible{outline:2px solid #fff;outline-offset:1px}
+
+  & .menu{display:none;place-items:center;width:44px;height:44px;border-radius:12px}
+  & .drop{pointer-events:auto;margin-top:8px;padding:8px;border-radius:18px;background:linear-gradient(160deg,#022938,#04526a);box-shadow:inset 0 0 0 1px #6be8f12e,0 24px 40px -14px #01151d;display:grid;animation:ck-drop .35s var(--ease)}
+  & .drop .l{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px;font-size:16px;border-radius:12px}
+  & .drop .l svg{display:block;width:20px;height:20px;color:var(--or)}
+  & .drop .l[aria-current]{background:#01c6d72e}
+  & .drop .l:active{background:#01c6d74d}
+  & .ck-btn{min-height:44px;font-size:14px;font-weight:900;padding-inline:18px;gap:8px;box-shadow:none}
+  @media(max-width:960px) { & .wide{display:none} & .menu{display:grid} & .bar{gap:6px} }
   @media(max-width:360px) { & .ck-btn .i{display:none} }
+  @media(prefers-reduced-motion:reduce) { & .glow, & .pin, & .drop{transition:none;animation:none} }
 }
+@keyframes ck-drop{from{opacity:0;transform:translateY(-10px)}}
 .ck-lip {
   & .in{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
   & .bs{display:flex;gap:14px}

@@ -227,7 +227,7 @@ export function startPhone(root: HTMLElement, still: boolean, isPlaying: () => b
   // clientHeight does not jump when a phone browser hides its address bar.
   const fit = () => {
     height = document.documentElement.clientHeight;
-    section.style.setProperty('--fit', clamp((height - (innerWidth <= 860 ? 236 : 140)) / 700, 0.55, 1).toFixed(3));
+    section.style.setProperty('--fit', clamp((height - (innerWidth <= 860 ? 240 : 148)) / 700, 0.55, 1).toFixed(3));
     gap = (section.offsetHeight - height) / last;
     if (held) place(step);
   };
