@@ -51,7 +51,7 @@
   & .glow{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:10px;background:linear-gradient(100deg,#01c6d7,#6be8f1);transition:transform .45s var(--ease),width .45s var(--ease),opacity .25s}
   & .l{position:relative;padding:8px 15px;line-height:20px;border-radius:10px;white-space:nowrap;transition:color .25s}
   & .l svg{display:none}
-  & .wide:not(:hover,:focus-within) .l[aria-current], & .wide .l:hover, & .wide .l:focus-visible{color:var(--ink)}
+  & .wide .l[data-lit]{color:var(--ink)}
   & .l:focus-visible{outline:2px solid #fff;outline-offset:1px}
 
   & .menu{display:none;place-items:center;width:44px;height:44px;border-radius:12px}

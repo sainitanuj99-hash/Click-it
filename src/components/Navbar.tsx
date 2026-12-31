@@ -83,6 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, goToSec
     const g = glow.current;
     if (!g) return;
     g.style.opacity = link ? '1' : '0';
+    wide.current!.querySelectorAll('.l').forEach((l) => l.toggleAttribute('data-lit', l === link));
     if (link) { g.style.width = `${link.offsetWidth}px`; g.style.transform = `translateX(${link.offsetLeft}px)`; }
   };
   useEffect(() => {
